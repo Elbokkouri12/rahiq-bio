@@ -218,6 +218,7 @@ const products = {
     lot: '01-01AMC',
     badge: 'طبيعي 100%',
     sizes: [
+      { label: '250 غرام', price: 30 },
       { label: '500 غرام', price: 50 },
       { label: '1 كيلوغرام', price: 90 },
     ],
@@ -1213,6 +1214,8 @@ const PROMO = {
     'granola':     [40],
     'daghmous':    [120, 220],
     'amlou-courge': [40, 70],
+    'kharroub':    [90, 170],
+    'amlou-cacao': [25, 40, 75],
     'jarjir':     [130, 230],
     'zaatar':     [130, 250],
     'amlou-louz': [50, 100, 180],
