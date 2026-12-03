@@ -1144,25 +1144,27 @@ function productFaq(p) {
 }
 
 // ===== PROMO WEEK-END — switches itself on/off by date (Morocco time, UTC+1) =====
-// Before `start`: normal prices + "Saturday & Sunday only: X DH" teaser.
-// Between start and end: old price struck through, promo price is what gets ordered.
-// After `end`: everything back to normal, nothing to remove by hand.
+// From `start` to `end`: old price struck through, promo price is what gets ordered.
+// Orders taken now are delivered on `deliveryNote` days. After `end` everything is back to normal.
 // Preview any phase with ?promo=soon | live | off
 const PROMO = {
-  start: new Date('2026-12-05T00:00:00+01:00'),
+  start: new Date('2026-12-03T00:00:00+01:00'),
   end:   new Date('2026-12-06T23:59:59+01:00'),
-  name:  'برومو السبت والأحد 5 و 6 دجنبر',
+  name:  'البرومو التاريخي ديال رحيق بيو',
   short: 'السبت والأحد 5 و 6 دجنبر',
+  deliveryNote: 'اطلب دابا بثمن البرومو — التوصيل نهار السبت والأحد 5 و 6 دجنبر',
   perks: [
-    'تخفيضات على جميع المنتجات',
-    'هدية لأول 100 زبون فالمحل',
-    'طومبولة بـ 3 جوائز كبار: لابادورة LG، تلفازة Samsung 32 بوصة، وقسيمة شراء بـ 1000 درهم من منتجات رحيق بيو',
-    'التوصيل فطنجة بـ 10 دراهم',
+    '🎁 هدية لأول 100 زبون فالمحل',
+    '🎰 طومبولة: لابادورة LG • تلفازة Samsung • قسيمة 1000 درهم',
+    '🚚 التوصيل فطنجة بـ 10 دراهم',
   ],
-  // product id → promo price for each size, in the same order as its `sizes`
+  // product id → promo price for each size, in the same order as its `sizes` (null = no promo on that size)
   prices: {
-    'olive':     [38, 190],
-    'arbequina': [30, 150],
+    'olive':      [38, 190],
+    'arbequina':  [30, 150],
+    'jarjir':     [null, 230],
+    'zaatar':     [null, 250],
+    'amlou-louz': [null, 180],
   },
 };
 const PROMO_PHASE = (function () {
@@ -1187,12 +1189,19 @@ const PROMO_PHASE = (function () {
   }
 })();
 function hasPromo(p) { return p.sizes.some(sz => sz.promoPrice != null); }
-
-function promoPerksHtml() {
-  return `<ul class="promo-perks">${PROMO.perks.map(x => `<li>${x}</li>`).join('')}</ul>`;
+function promoMaxPct(p) {
+  return Math.max(0, ...p.sizes.filter(sz => sz.promoPrice != null)
+    .map(sz => Math.round(100 - sz.promoPrice * 100 / (sz.oldPrice || sz.price))));
+}
+function promoOrderNote() {
+  return PROMO_PHASE === 'live' ? '\n\n🎉 *طلبية البرومو* — التوصيل نهار السبت والأحد 5 و 6 دجنبر' : '';
 }
 
-// Box on the product page: this product's promo prices + the prizes
+function promoChipsHtml() {
+  return `<div class="promo-chips">${PROMO.perks.map(x => `<span>${x}</span>`).join('')}</div>`;
+}
+
+// Box on the product page: this product's promo prices + delivery note + prizes
 function promoBoxHtml(p) {
   if (PROMO_PHASE === 'off') return '';
   let deal = '';
@@ -1200,26 +1209,52 @@ function promoBoxHtml(p) {
     const rows = p.sizes.filter(sz => sz.promoPrice != null).map(sz => PROMO_PHASE === 'live'
       ? `<span>${sz.label}: <s>${sz.oldPrice}</s> <b>${sz.price} درهم</b></span>`
       : `<span>${sz.label}: <b>${sz.promoPrice} درهم</b> بدل ${sz.price}</span>`).join('');
-    deal = `<p class="promo-box-deal">${PROMO_PHASE === 'live' ? '🔥 ثمن البرومو صالح حتى الأحد 6 دجنبر' : '🔥 ' + PROMO.short + ' فقط:'}</p><div class="promo-box-rows">${rows}</div>`;
+    deal = `<div class="promo-box-rows">${rows}<em dir="ltr">-${promoMaxPct(p)}%</em></div>`;
   }
-  return `<div class="promo-box"><p class="promo-box-title">🎉 ${PROMO.name}</p>${deal}${promoPerksHtml()}</div>`;
+  return `<div class="promo-box">
+    <p class="promo-box-title">🎉 ${PROMO.name} — ${PROMO.short}</p>
+    ${deal}
+    ${PROMO_PHASE === 'live' ? `<p class="promo-box-note">🚚 ${PROMO.deliveryNote}</p>` : ''}
+    ${promoChipsHtml()}
+  </div>`;
 }
 
-// Homepage banner + store cards
+// Countdown to the end of the promo ("2 يام 5 سوايع 10 دقايق")
+function promoCountdownText() {
+  let ms = PROMO.end - new Date();
+  if (ms <= 0) return 'سالا البرومو';
+  const d = Math.floor(ms / 864e5); ms -= d * 864e5;
+  const h = Math.floor(ms / 36e5);  ms -= h * 36e5;
+  const m = Math.floor(ms / 6e4);
+  return (d ? d + ' يام ' : '') + h + ' سوايع ' + m + ' دقايق';
+}
+
+const BALLOON_SVG = (c) => `<svg viewBox="0 0 40 64" aria-hidden="true"><ellipse cx="20" cy="22" rx="17" ry="21" fill="${c}"/><ellipse cx="13" cy="14" rx="4" ry="7" fill="#fff" opacity=".35"/><path d="M17 43h6l-3 4z" fill="${c}"/><path d="M20 47c-3 6 3 9 0 16" stroke="#9b8" stroke-width="1" fill="none"/></svg>`;
+
+// Homepage strip + store cards + one-time celebration
 (function decoratePromo() {
   if (PROMO_PHASE === 'off') return;
+  document.documentElement.classList.add('promo-on');
   const grid = document.getElementById('productsGrid');
   if (grid) grid.insertAdjacentHTML('beforebegin', `
-    <div class="promo-banner">
-      <p class="promo-banner-kicker">${PROMO_PHASE === 'live' ? 'البرومو بدا! 🔥' : 'البرومو التاريخي ديال رحيق بيو'}</p>
-      <p class="promo-banner-date">السبت والأحد <b>5 و 6 دجنبر</b></p>
-      ${promoPerksHtml()}
-      <p class="promo-banner-where">📍 رحيق بيو • طنجة</p>
+    <div class="promo-strip">
+      <span class="promo-balloon promo-balloon--l">${BALLOON_SVG('#e63946')}</span>
+      <span class="promo-balloon promo-balloon--r">${BALLOON_SVG('#f4c430')}</span>
+      <p class="promo-strip-kicker">🎉 ${PROMO.name}</p>
+      <p class="promo-strip-date">${PROMO.short}</p>
+      ${PROMO_PHASE === 'live' ? `<p class="promo-strip-note">🛒 ${PROMO.deliveryNote}</p>` : ''}
+      ${promoChipsHtml()}
+      <p class="promo-strip-count">⏳ باقي: <b id="promoCountdown">${promoCountdownText()}</b></p>
     </div>`);
+  const chk = document.getElementById('chkForm');
+  if (chk && PROMO_PHASE === 'live') chk.insertAdjacentHTML('beforebegin', `<p class="promo-chk-note">🎉 ${PROMO.deliveryNote}</p>`);
+  const cd = document.getElementById('promoCountdown');
+  if (cd) setInterval(() => { cd.textContent = promoCountdownText(); }, 30000);
 
   document.querySelectorAll('.product-card').forEach(card => {
     const p = products[card.dataset.product];
     if (!p || !hasPromo(p)) return;
+    card.classList.add('promo-card');
     const btns = card.querySelectorAll('.variant-btn');
     btns.forEach((btn, i) => {
       const sz = p.sizes[i];
@@ -1232,21 +1267,46 @@ function promoBoxHtml(p) {
         btn.dataset.promo = sz.promoPrice;
       }
     });
-    const active = card.querySelector('.variant-btn.active') || btns[0];
-    const badges = card.querySelector('.product-badge-wrap');
-    if (badges) badges.insertAdjacentHTML('beforeend', '<span class="badge-promo">برومو 5 و 6 دجنبر</span>');
+    // Open on a discounted size so the promo is visible straight away
+    let active = card.querySelector('.variant-btn.active') || btns[0];
+    if (active && !active.dataset.origPrice && !active.dataset.promo) {
+      const promoBtn = [...btns].find(b => b.dataset.origPrice || b.dataset.promo);
+      if (promoBtn) { btns.forEach(b => b.classList.remove('active')); promoBtn.classList.add('active'); active = promoBtn; }
+    }
+    const imgWrap = card.querySelector('.product-image-wrap');
+    if (imgWrap) imgWrap.insertAdjacentHTML('beforeend', `<span class="promo-sticker"><b dir="ltr">-${promoMaxPct(p)}%</b>برومو</span>`);
+    const priceEl = card.querySelector('.price-val');
+    if (priceEl && active) priceEl.textContent = active.dataset.price;
     if (PROMO_PHASE === 'live') {
-      const priceEl = card.querySelector('.price-val');
-      if (priceEl && active) priceEl.textContent = active.dataset.price;
       const wrap = card.querySelector('.product-price-wrap');
-      if (wrap && active && active.dataset.origPrice) wrap.insertAdjacentHTML('afterbegin',
-        `<span class="price-orig"><span class="price-orig-val">${active.dataset.origPrice}</span> <span class="price-orig-cur">درهم</span></span>`);
+      if (wrap) wrap.insertAdjacentHTML('afterbegin',
+        `<span class="price-orig"${active && active.dataset.origPrice ? '' : ' hidden'}><span class="price-orig-val">${(active && active.dataset.origPrice) || ''}</span> <span class="price-orig-cur">درهم</span></span>`);
     } else {
       const footer = card.querySelector('.product-footer');
-      if (footer && active && active.dataset.promo) footer.insertAdjacentHTML('beforebegin',
-        `<div class="promo-teaser">🔥 السبت والأحد بـ <b class="promo-teaser-val">${active.dataset.promo}</b> درهم</div>`);
+      if (footer) footer.insertAdjacentHTML('beforebegin',
+        `<div class="promo-teaser"${active && active.dataset.promo ? '' : ' hidden'}>🔥 السبت والأحد بـ <b class="promo-teaser-val">${(active && active.dataset.promo) || ''}</b> درهم</div>`);
     }
   });
+
+  // Balloons + confetti once per visit
+  let seen = false;
+  try { seen = sessionStorage.getItem('promoCelebrated') === '1'; sessionStorage.setItem('promoCelebrated', '1'); } catch (e) {}
+  const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (seen || calm) return;
+  const colors = ['#e63946', '#f4c430', '#2a9d8f', '#ff7aa2', '#4cc9f0', '#ffffff'];
+  let html = '';
+  for (let i = 0; i < 36; i++) {
+    html += `<i style="left:${Math.random() * 100}%;background:${colors[i % colors.length]};animation-delay:${(Math.random() * 0.8).toFixed(2)}s;animation-duration:${(2.6 + Math.random() * 1.6).toFixed(2)}s;transform:rotate(${Math.round(Math.random() * 360)}deg)"></i>`;
+  }
+  for (let i = 0; i < 5; i++) {
+    html += `<span class="promo-fly" style="left:${8 + i * 20}%;animation-delay:${(i * 0.25).toFixed(2)}s">${BALLOON_SVG(colors[i % 5])}</span>`;
+  }
+  const layer = document.createElement('div');
+  layer.className = 'promo-celebrate';
+  layer.setAttribute('aria-hidden', 'true');
+  layer.innerHTML = html;
+  document.body.appendChild(layer);
+  setTimeout(() => layer.remove(), 6000);
 })();
 
 const moroccanCities = [
@@ -1969,7 +2029,7 @@ function submitOrder(e, productId) {
   btn.disabled = true;
   btn.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="animation:spin 1s linear infinite"><path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" opacity=".3"/><path d="M21 12a9 9 0 01-9 9"/></svg> جارٍ الإرسال...`;
 
-  const msg = `🌿 *طلب جديد - Rahiq Bio*\n\n👤 *الاسم:* ${name}\n📞 *الهاتف:* ${phone}\n🏙️ *المدينة:* ${city}\n📍 *العنوان:* ${address}\n\n🛒 *المنتج:* ${p.nameAr} (${p.nameFr})\n📏 *الحجم:* ${size}\n📦 *الكمية:* ${qty}\n💰 *المجموع:* ${total} درهم${notes ? '\n\n📝 *ملاحظات:* ' + notes : ''}`;
+  const msg = `🌿 *طلب جديد - Rahiq Bio*\n\n👤 *الاسم:* ${name}\n📞 *الهاتف:* ${phone}\n🏙️ *المدينة:* ${city}\n📍 *العنوان:* ${address}\n\n🛒 *المنتج:* ${p.nameAr} (${p.nameFr})\n📏 *الحجم:* ${size}\n📦 *الكمية:* ${qty}\n💰 *المجموع:* ${total} درهم${notes ? '\n\n📝 *ملاحظات:* ' + notes : ''}${promoOrderNote()}`;
 
   const successIcon = `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> تأكيد الطلب عبر واتساب`;
 
@@ -2399,6 +2459,7 @@ function submitCartOrder(e) {
   msg += `\n🚚 *التوصيل:* ${shipping === 0 ? 'مجاني' : shipping + ' درهم'}`;
   msg += `\n✅ *الإجمالي:* ${grand} درهم`;
   if (notes) msg += `\n\n📝 *ملاحظات:* ${notes}`;
+  msg += promoOrderNote();
 
   // Loading state
   btn.disabled = true;
@@ -2544,17 +2605,27 @@ document.addEventListener('click', function(e) {
     setTimeout(() => { priceEl.style.transform = ''; }, 200);
   }
   const origValEl = card.querySelector('.price-orig-val');
-  if (origValEl && btn.dataset.origPrice) {
-    origValEl.textContent = btn.dataset.origPrice;
+  if (origValEl) {
+    origValEl.textContent = btn.dataset.origPrice || '';
+    origValEl.parentElement.hidden = !btn.dataset.origPrice;
   }
   const teaserEl = card.querySelector('.promo-teaser-val');
-  if (teaserEl && btn.dataset.promo) teaserEl.textContent = btn.dataset.promo;
+  if (teaserEl) {
+    teaserEl.textContent = btn.dataset.promo || '';
+    teaserEl.parentElement.hidden = !btn.dataset.promo;
+  }
   updateSoldOutState(card);
 });
 
 // Initialize sold-out state on page load
 document.addEventListener('DOMContentLoaded', function() {
   document.querySelectorAll('.product-card').forEach(updateSoldOutState);
+  cart.forEach(item => {
+    const btn = [...document.querySelectorAll(`[data-product="${item.id}"] .variant-btn`)]
+      .find(b => b.textContent.split('—')[0].trim() === item.weight);
+    if (btn && +btn.dataset.price) item.price = +btn.dataset.price;
+  });
+  saveCart();
   updateCartUI();
 });
 

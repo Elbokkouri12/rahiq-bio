@@ -4638,28 +4638,57 @@ a.lp-upsell-card { display: block; color: inherit; text-decoration: none; }
 .lp-bundle-cta { display: block; margin: 12px 32px 0; padding: 12px 14px; background: #fffbea; border: 1.5px dashed #d9bf3a; border-radius: 14px; font-weight: 800; font-size: 14px; color: var(--green-dark); text-decoration: none; text-align: center; }
 @media (max-width: 767px) { .lp-bundle-box, .lp-bundle-cta { margin-left: 16px; margin-right: 16px; } }
 /* ===== Promo week-end (5–6 Dec) — rendered by script.js only while PROMO is on ===== */
-.promo-banner { max-width: 760px; margin: 0 auto 28px; padding: 20px 18px; background: linear-gradient(160deg, #c8102e, #8f0a1f); color: #fff; border-radius: 18px; text-align: center; box-shadow: 0 10px 30px rgba(143,10,31,.25); }
-.promo-banner-kicker { margin: 0 0 6px; font-size: 14px; font-weight: 800; color: #ffd84d; }
-.promo-banner-date { display: inline-block; margin: 0 0 14px; padding: 8px 18px; background: #fff; color: #c8102e; border-radius: 12px; font-size: 18px; font-weight: 900; }
-.promo-banner-date b { font-size: 24px; }
-.promo-banner .promo-perks { color: #fff; }
-.promo-banner .promo-perks li::before { background: #ffd84d; color: #8f0a1f; }
-.promo-banner-where { margin: 14px 0 0; display: inline-block; padding: 6px 16px; background: #ffd84d; color: #5a0614; border-radius: 999px; font-weight: 800; font-size: 14px; }
-.promo-perks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; text-align: right; font-size: 14px; font-weight: 700; line-height: 1.6; }
-.promo-perks li { display: flex; gap: 8px; align-items: flex-start; }
-.promo-perks li::before { content: '✓'; flex-shrink: 0; width: 20px; height: 20px; margin-top: 2px; border-radius: 50%; background: #c8102e; color: #fff; font-size: 12px; display: flex; align-items: center; justify-content: center; }
-.promo-box { margin: 12px 32px 0; padding: 14px 16px; background: #fff5f5; border: 1.5px solid #f3c2c8; border-radius: 14px; color: #5a0614; }
-.promo-box-title { margin: 0 0 8px; font-weight: 900; font-size: 15px; color: #c8102e; }
-.promo-box-deal { margin: 0 0 6px; font-weight: 800; font-size: 14px; }
-.promo-box-rows { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-bottom: 10px; font-size: 14px; }
+.promo-strip { position: relative; overflow: hidden; max-width: 760px; margin: 0 auto 22px; padding: 14px 16px 12px; background: linear-gradient(135deg, #c8102e 0%, #a30c25 60%, #8f0a1f 100%); color: #fff; border-radius: 16px; text-align: center; box-shadow: 0 8px 22px rgba(143,10,31,.22); }
+.promo-strip::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(#ffd84d 1.4px, transparent 1.6px), radial-gradient(rgba(255,255,255,.7) 1.2px, transparent 1.4px); background-size: 34px 34px, 26px 26px; background-position: 0 0, 13px 17px; opacity: .28; pointer-events: none; }
+.promo-strip > * { position: relative; }
+.promo-strip-kicker { margin: 0; font-size: 13px; font-weight: 800; color: #ffd84d; }
+.promo-strip-date { display: inline-block; margin: 6px 0 8px; padding: 4px 16px; background: #fff; color: #c8102e; border-radius: 10px; font-size: 19px; font-weight: 900; }
+.promo-strip-note { margin: 0 0 8px; font-size: 13px; font-weight: 800; }
+.promo-strip-count { margin: 8px 0 0; font-size: 12.5px; font-weight: 700; opacity: .95; }
+.promo-strip-count b { color: #ffd84d; }
+.promo-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.promo-chips span { padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.25); font-size: 12px; font-weight: 700; white-space: nowrap; }
+.promo-balloon { position: absolute !important; top: 8px; width: 30px; opacity: .95; animation: promoBob 3.2s ease-in-out infinite; }
+.promo-balloon--l { left: 10px; }
+.promo-balloon--r { right: 10px; animation-delay: -1.6s; }
+.promo-balloon svg, .promo-fly svg { display: block; width: 100%; height: auto; }
+@keyframes promoBob { 0%,100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-6px) rotate(4deg); } }
+
+/* Product page box */
+.promo-box { margin: 12px 32px 0; padding: 12px 14px; background: #fff5f5; border: 1.5px solid #f3c2c8; border-radius: 14px; color: #5a0614; }
+.promo-box-title { margin: 0 0 8px; font-weight: 900; font-size: 14px; color: #c8102e; }
+.promo-box-rows { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-bottom: 8px; font-size: 14px; }
+.promo-box-rows em { font-style: normal; margin-inline-start: auto; padding: 2px 8px; background: #c8102e; color: #fff; border-radius: 8px; font-weight: 900; font-size: 13px; }
 .promo-box-rows s, .lp-old, .lp-v2-oldprice { color: #e04040; opacity: .9; }
 .promo-box-rows b { color: #c8102e; font-size: 16px; }
+.promo-box-note { margin: 0 0 8px; font-size: 13px; font-weight: 800; color: #1f5135; }
+.promo-box .promo-chips span { background: #fff; border-color: #f3c2c8; color: #5a0614; }
 .lp-v2-oldprice { font-size: 16px; font-weight: 700; }
 .lp-old { font-size: .9em; margin-left: 2px; }
-.badge-promo { display: inline-block; margin-top: 4px; padding: 3px 10px; background: #c8102e; color: #fff; border-radius: 999px; font-size: 11px; font-weight: 800; }
+.promo-chk-note { margin: 0 0 12px; padding: 10px 12px; background: #fff5f5; border: 1.5px dashed #e88b97; border-radius: 12px; color: #c8102e; font-size: 13px; font-weight: 800; text-align: center; }
+
+/* Store cards */
+.product-card.promo-card { box-shadow: 0 0 0 2px #e63946, 0 10px 24px rgba(200,16,46,.12); }
+.promo-sticker { position: absolute; left: 10px; top: 10px; z-index: 3; width: 58px; height: 58px; border-radius: 50%; background: #c8102e; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 10px; font-weight: 800; line-height: 1.1; transform: rotate(-12deg); box-shadow: 0 4px 10px rgba(200,16,46,.35); border: 2px dashed rgba(255,255,255,.7); }
+.promo-sticker b { font-size: 16px; font-weight: 900; }
 .promo-teaser { margin: 0 0 8px; padding: 6px 10px; background: #fff5f5; border: 1px dashed #e88b97; border-radius: 10px; color: #c8102e; font-size: 12.5px; font-weight: 800; text-align: center; }
 .promo-teaser b { font-size: 15px; }
+.price-orig[hidden], .promo-teaser[hidden] { display: none; }
+
+/* One-time celebration: confetti + balloons */
+.promo-celebrate { position: fixed; inset: 0; pointer-events: none; z-index: 9999; overflow: hidden; }
+.promo-celebrate i { position: absolute; top: -12px; width: 8px; height: 13px; border-radius: 2px; animation-name: promoConfetti; animation-timing-function: cubic-bezier(.25,.6,.4,1); animation-fill-mode: forwards; }
+@keyframes promoConfetti { to { top: 105%; transform: translateX(40px) rotate(720deg); opacity: .9; } }
+.promo-fly { position: absolute; bottom: -90px; width: 44px; animation: promoFly 5.2s ease-in forwards; }
+@keyframes promoFly { 0% { transform: translate(0, 0) rotate(-6deg); } 50% { transform: translate(14px, -55vh) rotate(6deg); } 100% { transform: translate(-10px, -120vh) rotate(-6deg); } }
+
 @media (max-width: 767px) {
   .promo-box { margin-left: 16px; margin-right: 16px; }
-  .promo-banner { margin-left: 16px; margin-right: 16px; }
+  .promo-strip { margin-left: 12px; margin-right: 12px; padding: 12px 12px 10px; }
+  .promo-strip-date { font-size: 17px; }
+  .promo-balloon { width: 22px; }
+  .promo-chips span { font-size: 11px; padding: 3px 8px; }
+  .promo-sticker { width: 50px; height: 50px; left: 8px; top: 8px; }
+  .promo-sticker b { font-size: 14px; }
 }
+@media (prefers-reduced-motion: reduce) { .promo-balloon { animation: none; } }
