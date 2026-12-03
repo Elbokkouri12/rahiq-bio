@@ -562,7 +562,7 @@ const products = {
     lot: '01-01ROQ',
     badge: 'طبيعي 100%',
     sizes: [
-      { label: '500 غرام', price: 179, image: 'assets/images/jarjir-2.jpg' },
+      { label: '500 غرام', price: 180, image: 'assets/images/jarjir-2.jpg' },
       { label: '1 كيلوغرام', price: 320, image: 'assets/images/jarjir-1.jpg' }
     ]
   },
@@ -1067,7 +1067,7 @@ const SEO_PAGES = {
   },
   'jarjir': {
     title: 'عسل الجرجير الحر المغربي 100% طبيعي – Miel de Roquette Maroc | رحيق بيو',
-    desc: 'عسل الجرجير الحر (Miel de Roquette) من رحيق بيو، طبيعي 100% ومراقب من ONSSA. 500غ بـ 179 درهم و1كغ بـ 320 درهم. توصيل لجميع مدن المغرب والدفع عند الاستلام.',
+    desc: 'عسل الجرجير الحر (Miel de Roquette) من رحيق بيو، طبيعي 100% ومراقب من ONSSA. 500غ بـ 180 درهم و1كغ بـ 320 درهم. توصيل لجميع مدن المغرب والدفع عند الاستلام.',
     h1: 'عسل الجرجير الحر المغربي – Miel de Roquette',
   },
   'eucalyptus': {
