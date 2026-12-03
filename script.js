@@ -464,8 +464,8 @@ const products = {
   },
   'olive': {
     id: 'olive',
-    nameAr: 'زيت الزيتون الطبيعي',
-    nameFr: "Huile d'Olive",
+    nameAr: 'زيت الزيتون الحوزية والمنارة',
+    nameFr: "Huile d'Olive Haouzia et Menara",
     category: 'زيوت طبيعية',
     price: 250,
     image: 'assets/images/olive-5l-menara.jpg',

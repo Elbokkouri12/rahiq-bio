@@ -450,8 +450,8 @@ const PRODUCTS = {
   "onssa": "N° M.28.10.25"
  },
  "olive": {
-  "nameAr": "زيت الزيتون الطبيعي",
-  "nameFr": "Huile d'Olive",
+  "nameAr": "زيت الزيتون الحوزية والمنارة",
+  "nameFr": "Huile d'Olive Haouzia et Menara",
   "category": "زيوت طبيعية",
   "image": "assets/images/olive-5l-menara.jpg",
   "shortDesc": "زيت زيتون طبيعي 100% من منطقة بني ملال — استخراج تقليدي بالمعصرة الحجرية، يحافظ على جودته العالية ونكهته الأصيلة",
