@@ -2558,6 +2558,141 @@
 {
   "@context": "https://schema.org/",
   "@type": "Product",
+  "name": "خلطة اللقاح الملكي الأبيض",
+  "description": "خلطة طبيعية 100% من عسل الجرجير الحر وغذاء ملكات النحل وحبوب اللقاح — للطاقة والحيوية",
+  "image": "https://rahiqbio.com/assets/images/royal-blanc-1.jpg",
+  "brand": {
+    "@type": "Brand",
+    "name": "رحيق بيو"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "230",
+    "priceCurrency": "MAD",
+    "availability": "https://schema.org/InStock",
+    "url": "https://rahiqbio.com/royal-blanc",
+    "shippingDetails": [
+      {
+        "@type": "OfferShippingDetails",
+        "shippingRate": {
+          "@type": "MonetaryAmount",
+          "value": "35",
+          "currency": "MAD"
+        },
+        "shippingDestination": {
+          "@type": "DefinedRegion",
+          "addressCountry": "MA"
+        },
+        "deliveryTime": {
+          "@type": "ShippingDeliveryTime",
+          "handlingTime": {
+            "@type": "QuantitativeValue",
+            "minValue": 0,
+            "maxValue": 0,
+            "unitCode": "DAY"
+          },
+          "transitTime": {
+            "@type": "QuantitativeValue",
+            "minValue": 1,
+            "maxValue": 2,
+            "unitCode": "DAY"
+          }
+        }
+      },
+      {
+        "@type": "OfferShippingDetails",
+        "shippingRate": {
+          "@type": "MonetaryAmount",
+          "value": "10",
+          "currency": "MAD"
+        },
+        "shippingDestination": {
+          "@type": "DefinedRegion",
+          "addressCountry": "MA",
+          "postalCodeRange": {
+            "@type": "PostalCodeRangeSpecification",
+            "postalCodeBegin": "90000",
+            "postalCodeEnd": "90099"
+          }
+        },
+        "deliveryTime": {
+          "@type": "ShippingDeliveryTime",
+          "handlingTime": {
+            "@type": "QuantitativeValue",
+            "minValue": 0,
+            "maxValue": 0,
+            "unitCode": "DAY"
+          },
+          "transitTime": {
+            "@type": "QuantitativeValue",
+            "minValue": 0,
+            "maxValue": 1,
+            "unitCode": "DAY"
+          }
+        }
+      },
+      {
+        "@type": "OfferShippingDetails",
+        "shippingRate": {
+          "@type": "MonetaryAmount",
+          "value": "0",
+          "currency": "MAD"
+        },
+        "shippingDestination": {
+          "@type": "DefinedRegion",
+          "addressCountry": "MA",
+          "postalCodeRange": {
+            "@type": "PostalCodeRangeSpecification",
+            "postalCodeBegin": "90000",
+            "postalCodeEnd": "90099"
+          }
+        },
+        "deliveryTime": {
+          "@type": "ShippingDeliveryTime",
+          "handlingTime": {
+            "@type": "QuantitativeValue",
+            "minValue": 0,
+            "maxValue": 0,
+            "unitCode": "DAY"
+          },
+          "transitTime": {
+            "@type": "QuantitativeValue",
+            "minValue": 0,
+            "maxValue": 1,
+            "unitCode": "DAY"
+          }
+        },
+        "eligibleTransactionVolume": {
+          "@type": "PriceSpecification",
+          "price": "150",
+          "priceCurrency": "MAD"
+        }
+      }
+    ],
+    "hasMerchantReturnPolicy": {
+      "@type": "MerchantReturnPolicy",
+      "applicableCountry": "MA",
+      "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+      "merchantReturnDays": 7,
+      "returnMethod": "https://schema.org/ReturnByMail",
+      "refundType": "https://schema.org/FullRefund",
+      "returnFees": "https://schema.org/ReturnShippingFees",
+      "returnShippingFeesAmount": {"@type": "MonetaryAmount", "value": "35", "currency": "MAD"},
+      "itemDefectReturnFees": "https://schema.org/FreeReturn",
+      "customerRemorseReturnFees": "https://schema.org/ReturnShippingFees",
+      "customerRemorseReturnShippingFeesAmount": {
+        "@type": "MonetaryAmount",
+        "value": "35",
+        "currency": "MAD"
+      },
+      "itemCondition": "https://schema.org/NewCondition"
+    }
+  }
+}
+</script>   <script type="application/ld+json">
+{
+  "@context": "https://schema.org/",
+  "@type": "Product",
   "name": "عسل الجرجير",
   "description": "عسل الجرجير الطبيعي — مهدئ للأعصاب، يُحسّن النوم، يقوي المناعة ومضاد للبكتيريا",
   "image": "https://rahiqbio.com/assets/images/jarjir-1.jpg",
@@ -4528,6 +4663,11 @@
         العسل
       </button>
 
+      <button class="filter-btn" onclick="filterProducts('خلطات', this)">
+        <svg class="fi" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8"/><path d="M9 3v3l-3 4v9a2 2 0 002 2h8a2 2 0 002-2v-9l-3-4V3"/><path d="M6 13h12"/></svg>
+        الخلطات
+      </button>
+
       <button class="filter-btn" onclick="filterProducts('أملو', this)">
         <svg class="fi" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="13" rx="5" ry="7.5" transform="rotate(-15 12 13)"/><path d="M15 6.5C16 5 18 4.5 19 5"/></svg>
         أملوا
@@ -4643,6 +4783,36 @@
             <span class="currency">درهم</span>
           </div>
           <button class="btn-add-cart" onclick="addToCart('argan', this)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+            أضف للسلة
+          </button>
+        </div>
+      </div>
+    </article>
+
+<!-- Product: Royal Blanc pollen mix — LIVE -->
+    <article class="product-card featured" data-product="royal-blanc" data-category="خلطات">
+      <div class="product-image-wrap">
+        <img src="assets/images/cards/royal-blanc-card.jpg" alt="خلطة اللقاح الملكي الأبيض رحيق بيو" loading="lazy" class="product-img" onclick="zoomImg(this)" style="cursor:zoom-in">
+        <div class="product-badge-wrap"><span class="badge-natural">جديد</span></div>
+        <div class="product-quick-view" onclick="openProduct('royal-blanc')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          عرض التفاصيل
+        </div>
+      </div>
+      <div class="product-card-body">
+        <div class="product-category">خلطات</div>
+        <h3 class="product-name-ar"><a href="/royal-blanc" class="product-link">خلطة اللقاح الملكي الأبيض</a></h3>
+        <p class="product-name-fr">Mélange de Pollen Royal Blanc</p>
+        <div class="product-variants">
+          <button class="variant-btn active" data-price="230">500g — 230د</button>
+        </div>
+        <div class="product-footer">
+          <div class="product-price-wrap">
+            <span class="price-val">230</span>
+            <span class="currency">درهم</span>
+          </div>
+          <button class="btn-add-cart" onclick="addToCart('royal-blanc', this)">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
             أضف للسلة
           </button>

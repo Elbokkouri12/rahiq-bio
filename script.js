@@ -562,6 +562,38 @@ const products = {
       { label: '250 مل', price: 135 },
     ]
   },
+  'royal-blanc': {
+    id: 'royal-blanc',
+    nameAr: 'خلطة اللقاح الملكي الأبيض',
+    nameFr: 'Mélange de Pollen Royal Blanc',
+    category: 'خلطات',
+    price: 230,
+    image: 'assets/images/royal-blanc-1.jpg',
+    gallery: [
+      'assets/images/royal-blanc-1.jpg',
+      'assets/images/royal-blanc-2.jpg',
+      'assets/images/royal-blanc-3.jpg',
+    ],
+    slogan: 'عسل الجرجير الحر + غذاء ملكات النحل + حبوب اللقاح — ثلاثة كنوز ديال النحل فقرعة وحدة',
+    shortDesc: 'خلطة طبيعية 100% من عسل الجرجير الحر وغذاء ملكات النحل وحبوب اللقاح — للطاقة والحيوية والنشاط اليومي، للرجال والنساء',
+    fullDesc: 'خلطة اللقاح الملكي الأبيض من Rahiq Bio — خلطة كتجمع أقوى ثلاثة منتجات ديال النحل فقرعة وحدة. ① عسل الجرجير الحر: من أغلى أنواع العسل فالمغرب، معروف فالطب التقليدي المغربي كعسل ديال القوة والحيوية، وكيسميوه بزاف ديال الناس "عسل الرجال". ② غذاء ملكات النحل (Gelée Royale): الغذاء الخاص اللي كتعطيه النحلات للملكة بوحدها، وهو السر اللي كيخليها تعيش سنين وتولد آلاف البيضات كل نهار، بينما النحلة العادية كتعيش غير أسابيع. غني بالبروتينات والأحماض الأمينية وفيتامينات B، وخصوصاً B5. ③ حبوب اللقاح: كيعتبروها "سوبر فود" طبيعي، فيها تقريباً 20 حتى 25% بروتين نباتي، وفيتامينات ومعادن ومضادات أكسدة. ملي كيتخلطو هاد الثلاثة كيعطيو خلطة كريمية بيضاء، كيستعملوها الناس تقليدياً باش يرجعو الطاقة والنشاط، يقاومو العيا، ويقويو الحيوية والرغبة عند الزوجين. وهادشي علاش كتستاهل الثمن ديالها: غذاء ملكات النحل كيتجمع بكميات صغيرة بزاف من كل خلية، وعسل الجرجير من أندر أنواع العسل الحر. خلطة مراقبة من ONSSA، بلا سكر مضاف وبلا مواد حافظة.',
+    benefits: [
+      'طاقة ونشاط طول النهار — كتعاون على مقاومة العيا والإرهاق',
+      'كتقوي الحيوية والرغبة عند الرجال والنساء (حسب الاستعمال التقليدي)',
+      'غنية بالبروتينات والأحماض الأمينية وفيتامينات B',
+      'كتدعم المناعة بفضل حبوب اللقاح ومضادات الأكسدة',
+      'كتعاون على التركيز — مزيانة للطلبة والخدامين',
+    ],
+    ingredients: 'عسل الجرجير الحر، غذاء ملكات النحل (Gelée Royale)، حبوب اللقاح — طبيعي 100%',
+    usage: 'ملعقة صغيرة فالصباح على الريق — خليها تذوب فالفم ولا خلطها مع ماء فاتر (ماشي سخون، الحرارة كتفسد غذاء ملكات النحل) — للكبار، وممكن ملعقة ثانية فالعشية فأيام التعب — استعملها 3 حتى 4 سيمانات ومن بعد ريح أسبوع',
+    storage: 'تُحفظ فمكان بارد وجاف بعيداً عن الشمس — يُفضَّل الثلاجة من بعد الفتح — ما تستعملش ملعقة فازكة',
+    warnings: 'ما مناسباش للي عندو حساسية من منتجات النحل (العسل، حبوب اللقاح، غذاء الملكات) أو الربو — ما مناسباش للحوامل والمرضعات والأطفال أقل من 3 سنين — مرضى السكري يستشيرو الطبيب — منتج غذائي طبيعي وماشي دواء',
+    onssa: 'N° M.28.10.25',
+    badge: 'جديد',
+    sizes: [
+      { label: '500 غرام', price: 230 },
+    ]
+  },
   'jarjir': {
     id: 'jarjir',
     nameAr: 'عسل الجرجير',
@@ -1068,6 +1100,7 @@ const relatedMap = {
   'psyllium':       ['bee-pollen', 'shilajit', 'granola', 'energie-royale'],
   'bee-pollen':     ['shilajit', 'psyllium', 'energie-royale', 'granola'],
   'energie-royale': ['granola', 'bee-pollen', 'psyllium', 'shilajit'],
+  'royal-blanc':    ['jarjir', 'bee-pollen', 'energie-royale', 'daghmous'],
   'granola':        ['energie-royale', 'bee-pollen', 'psyllium', 'shilajit'],
   'spiruline':      ['maca', 'magnesium', 'ashwagandha', 'collagene'],
   'maca':           ['spiruline', 'magnesium', 'ashwagandha', 'collagene'],
@@ -1146,6 +1179,11 @@ const SEO_PAGES = {
     desc: 'زيت أركان مغربية طبيعية 100% من سوس، غنية بفيتامين E، بنكهة الكركاع المحمص. 250 مل بـ 135 درهم. توصيل لجميع مدن المغرب والدفع عند الاستلام.',
     h1: 'زيت أركان المغربية الطبيعية – Huile d\'Argan',
   },
+  'royal-blanc': {
+    title: 'خلطة اللقاح الملكي الأبيض – عسل الجرجير وغذاء ملكات النحل وحبوب اللقاح | رحيق بيو',
+    desc: 'خلطة طبيعية 100% من عسل الجرجير الحر وغذاء ملكات النحل وحبوب اللقاح، للطاقة والحيوية. مراقبة من ONSSA. 500غ بـ 230 درهم. توصيل لجميع مدن المغرب والدفع عند الاستلام.',
+    h1: 'خلطة اللقاح الملكي الأبيض – Mélange de Pollen Royal Blanc',
+  },
   'bundle-amlou': {
     title: 'باقة أملو المغربي 5 نكهات – Pack Découverte Amlou Maroc | رحيق بيو',
     h1: 'باقة أملو المغربي 5 نكهات – Pack Découverte Amlou',
@@ -1207,6 +1245,7 @@ const PROMO = {
     'olive':      [38, 190],
     'arbequina':  [30, 150],
     'argan':      [115],
+    'royal-blanc': [170],
     'bundle-amlou': [200],
     'sidr':        [110, 200],
     'amlou-chocolat': [40, 80],
@@ -2732,7 +2771,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
 // ===== MAINTENANCE MODE — تعطيل المنتجات مؤقتاً (ماعدا المنتجات الجاهزة) =====
 (function applyMaintenance() {
-  const liveProducts = ['jarjir', 'daghmous', 'kharroub', 'eucalyptus', 'sidr', 'zaatar', 'limon', 'aachab', 'olive', 'arbequina', 'argan', 'zaytoun', 'zaytoun-akhdar', 'shilajit', 'psyllium', 'bee-pollen', 'bundle-breakfast', 'granola', 'energie-royale', 'amlou-cacao', 'amlou-louz', 'amlou-courge', 'amlou-cajou', 'amlou-chocolat', 'bundle-amlou', 'spiruline', 'maca', 'magnesium', 'ashwagandha', 'moringa', 'collagene'];
+  const liveProducts = ['jarjir', 'daghmous', 'kharroub', 'eucalyptus', 'sidr', 'zaatar', 'limon', 'aachab', 'olive', 'arbequina', 'argan', 'royal-blanc', 'zaytoun', 'zaytoun-akhdar', 'shilajit', 'psyllium', 'bee-pollen', 'bundle-breakfast', 'granola', 'energie-royale', 'amlou-cacao', 'amlou-louz', 'amlou-courge', 'amlou-cajou', 'amlou-chocolat', 'bundle-amlou', 'spiruline', 'maca', 'magnesium', 'ashwagandha', 'moringa', 'collagene'];
   document.querySelectorAll('.product-card').forEach(card => {
     const pid = card.dataset.product;
     if (!liveProducts.includes(pid)) {

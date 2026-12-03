@@ -539,6 +539,34 @@ const PRODUCTS = {
   "soldOut": false,
   "desc": "زيت أركان مغربية طبيعية 100% من شجرة الأركان ديال سوس، بلا أي إضافات — طعم فيه نكهة الكركاع المحمص، للفطور والماكلة — Huile d'Argan (250 مل : 135 DH). توصيل لجميع مدن المغرب، الدفع عند الاستلام."
  },
+ "royal-blanc": {
+  "nameAr": "خلطة اللقاح الملكي الأبيض",
+  "nameFr": "Mélange de Pollen Royal Blanc",
+  "category": "خلطات",
+  "image": "assets/images/royal-blanc-1.jpg",
+  "shortDesc": "خلطة طبيعية 100% من عسل الجرجير الحر وغذاء ملكات النحل وحبوب اللقاح — للطاقة والحيوية والنشاط اليومي، للرجال والنساء",
+  "fullDesc": "خلطة اللقاح الملكي الأبيض من Rahiq Bio — خلطة كتجمع أقوى ثلاثة منتجات ديال النحل فقرعة وحدة. ① عسل الجرجير الحر: من أغلى أنواع العسل فالمغرب، معروف فالطب التقليدي المغربي كعسل ديال القوة والحيوية، وكيسميوه بزاف ديال الناس \"عسل الرجال\". ② غذاء ملكات النحل (Gelée Royale): الغذاء الخاص اللي كتعطيه النحلات للملكة بوحدها، وهو السر اللي كيخليها تعيش سنين وتولد آلاف البيضات كل نهار، بينما النحلة العادية كتعيش غير أسابيع. غني بالبروتينات والأحماض الأمينية وفيتامينات B، وخصوصاً B5. ③ حبوب اللقاح: كيعتبروها \"سوبر فود\" طبيعي، فيها تقريباً 20 حتى 25% بروتين نباتي، وفيتامينات ومعادن ومضادات أكسدة. ملي كيتخلطو هاد الثلاثة كيعطيو خلطة كريمية بيضاء، كيستعملوها الناس تقليدياً باش يرجعو الطاقة والنشاط، يقاومو العيا، ويقويو الحيوية والرغبة عند الزوجين. وهادشي علاش كتستاهل الثمن ديالها: غذاء ملكات النحل كيتجمع بكميات صغيرة بزاف من كل خلية، وعسل الجرجير من أندر أنواع العسل الحر. خلطة مراقبة من ONSSA، بلا سكر مضاف وبلا مواد حافظة.",
+  "benefits": [
+   "طاقة ونشاط طول النهار — كتعاون على مقاومة العيا والإرهاق",
+   "كتقوي الحيوية والرغبة عند الرجال والنساء (حسب الاستعمال التقليدي)",
+   "غنية بالبروتينات والأحماض الأمينية وفيتامينات B",
+   "كتدعم المناعة بفضل حبوب اللقاح ومضادات الأكسدة",
+   "كتعاون على التركيز — مزيانة للطلبة والخدامين"
+  ],
+  "ingredients": "عسل الجرجير الحر، غذاء ملكات النحل (Gelée Royale)، حبوب اللقاح — طبيعي 100%",
+  "usage": "ملعقة صغيرة فالصباح على الريق — خليها تذوب فالفم ولا خلطها مع ماء فاتر (ماشي سخون، الحرارة كتفسد غذاء ملكات النحل) — للكبار، وممكن ملعقة ثانية فالعشية فأيام التعب — استعملها 3 حتى 4 سيمانات ومن بعد ريح أسبوع",
+  "sizes": [
+   {
+    "label": "500 غرام",
+    "price": 230
+   }
+  ],
+  "low": 230,
+  "high": 230,
+  "soldOut": false,
+  "desc": "خلطة طبيعية 100% من عسل الجرجير الحر وغذاء ملكات النحل وحبوب اللقاح — للطاقة والحيوية والنشاط اليومي، للرجال والنساء — Mélange de Pollen Royal Blanc (500 غرام : 230 DH). توصيل لجميع مدن المغرب، الدفع عند الاستلام.",
+  "onssa": "N° M.28.10.25"
+ },
  "jarjir": {
   "nameAr": "عسل الجرجير",
   "nameFr": "Miel de Roquette",
@@ -1079,12 +1107,17 @@ const SEO_OVERRIDES = {
   "desc": "زيت أركان مغربية طبيعية 100% من سوس، غنية بفيتامين E، بنكهة الكركاع المحمص. 250 مل بـ 135 درهم. توصيل لجميع مدن المغرب والدفع عند الاستلام.",
   "h1": "زيت أركان المغربية الطبيعية – Huile d'Argan"
  },
+ "royal-blanc": {
+  "title": "خلطة اللقاح الملكي الأبيض – عسل الجرجير وغذاء ملكات النحل وحبوب اللقاح | رحيق بيو",
+  "desc": "خلطة طبيعية 100% من عسل الجرجير الحر وغذاء ملكات النحل وحبوب اللقاح، للطاقة والحيوية. مراقبة من ONSSA. 500غ بـ 230 درهم. توصيل لجميع مدن المغرب والدفع عند الاستلام.",
+  "h1": "خلطة اللقاح الملكي الأبيض – Mélange de Pollen Royal Blanc"
+ },
  "bundle-amlou": {
   "title": "باقة أملو المغربي 5 نكهات – Pack Découverte Amlou Maroc | رحيق بيو",
   "h1": "باقة أملو المغربي 5 نكهات – Pack Découverte Amlou"
  }
 };
-const RELATED = {"jarjir":["kharroub","sidr","daghmous","aachab"],"daghmous":["jarjir","eucalyptus","sidr","kharroub"],"kharroub":["jarjir","daghmous","aachab","limon"],"eucalyptus":["zaatar","sidr","daghmous","aachab"],"sidr":["zaatar","eucalyptus","jarjir","daghmous"],"zaatar":["sidr","eucalyptus","limon","kharroub"],"limon":["zaatar","aachab","kharroub","eucalyptus"],"aachab":["limon","kharroub","zaatar","eucalyptus"],"olive":["arbequina","argan","zaytoun","zaytoun-akhdar"],"arbequina":["olive","argan","zaytoun","zaytoun-akhdar"],"argan":["olive","arbequina","zaytoun","zaytoun-akhdar"],"zaytoun":["zaytoun-akhdar","olive","arbequina","bundle-breakfast"],"zaytoun-akhdar":["zaytoun","olive","arbequina","bundle-breakfast"],"shilajit":["bee-pollen","psyllium","energie-royale","granola"],"psyllium":["bee-pollen","shilajit","granola","energie-royale"],"bee-pollen":["shilajit","psyllium","energie-royale","granola"],"energie-royale":["granola","bee-pollen","psyllium","shilajit"],"granola":["energie-royale","bee-pollen","psyllium","shilajit"],"spiruline":["maca","magnesium","ashwagandha","collagene"],"maca":["spiruline","magnesium","ashwagandha","collagene"],"magnesium":["spiruline","maca","ashwagandha","collagene"],"ashwagandha":["spiruline","maca","magnesium","collagene"],"moringa":["spiruline","maca","magnesium","ashwagandha"],"collagene":["spiruline","maca","magnesium","ashwagandha"],"amlou-louz":["amlou-cajou","amlou-chocolat","amlou-cacao","bundle-amlou"],"amlou-courge":["amlou-cajou","amlou-louz","amlou-cacao","bundle-amlou"],"amlou-cajou":["amlou-louz","amlou-chocolat","amlou-courge","bundle-amlou"],"amlou-chocolat":["bundle-amlou","amlou-louz","amlou-cajou","amlou-cacao"],"amlou-cacao":["amlou-louz","amlou-chocolat","amlou-courge","bundle-amlou"],"bundle-amlou":["amlou-chocolat","amlou-louz","amlou-cajou","amlou-courge"],"bundle-breakfast":["bundle-amlou","olive","zaytoun","limon"]};
+const RELATED = {"jarjir":["kharroub","sidr","daghmous","aachab"],"daghmous":["jarjir","eucalyptus","sidr","kharroub"],"kharroub":["jarjir","daghmous","aachab","limon"],"eucalyptus":["zaatar","sidr","daghmous","aachab"],"sidr":["zaatar","eucalyptus","jarjir","daghmous"],"zaatar":["sidr","eucalyptus","limon","kharroub"],"limon":["zaatar","aachab","kharroub","eucalyptus"],"aachab":["limon","kharroub","zaatar","eucalyptus"],"olive":["arbequina","argan","zaytoun","zaytoun-akhdar"],"arbequina":["olive","argan","zaytoun","zaytoun-akhdar"],"argan":["olive","arbequina","zaytoun","zaytoun-akhdar"],"zaytoun":["zaytoun-akhdar","olive","arbequina","bundle-breakfast"],"zaytoun-akhdar":["zaytoun","olive","arbequina","bundle-breakfast"],"shilajit":["bee-pollen","psyllium","energie-royale","granola"],"psyllium":["bee-pollen","shilajit","granola","energie-royale"],"bee-pollen":["shilajit","psyllium","energie-royale","granola"],"energie-royale":["granola","bee-pollen","psyllium","shilajit"],"royal-blanc":["jarjir","bee-pollen","energie-royale","daghmous"],"granola":["energie-royale","bee-pollen","psyllium","shilajit"],"spiruline":["maca","magnesium","ashwagandha","collagene"],"maca":["spiruline","magnesium","ashwagandha","collagene"],"magnesium":["spiruline","maca","ashwagandha","collagene"],"ashwagandha":["spiruline","maca","magnesium","collagene"],"moringa":["spiruline","maca","magnesium","ashwagandha"],"collagene":["spiruline","maca","magnesium","ashwagandha"],"amlou-louz":["amlou-cajou","amlou-chocolat","amlou-cacao","bundle-amlou"],"amlou-courge":["amlou-cajou","amlou-louz","amlou-cacao","bundle-amlou"],"amlou-cajou":["amlou-louz","amlou-chocolat","amlou-courge","bundle-amlou"],"amlou-chocolat":["bundle-amlou","amlou-louz","amlou-cajou","amlou-cacao"],"amlou-cacao":["amlou-louz","amlou-chocolat","amlou-courge","bundle-amlou"],"bundle-amlou":["amlou-chocolat","amlou-louz","amlou-cajou","amlou-courge"],"bundle-breakfast":["bundle-amlou","olive","zaytoun","limon"]};
 // Image alt text: "[product] (الحر) رحيق بيو"
 function productAlt(p) {
   return p.nameAr + (p.category === 'عسل' ? ' الحر' : '') + ' رحيق بيو';
