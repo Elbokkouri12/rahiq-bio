@@ -95,6 +95,7 @@ const products = {
     badge: 'طبيعي 100%',
     sizes: [
       { label: '250 غرام', price: 60 },
+      { label: '500 غرام', price: 120 },
       { label: '1 كيلوغرام', price: 220 },
     ]
   },
@@ -1162,9 +1163,16 @@ const PROMO = {
   prices: {
     'olive':      [38, 190],
     'arbequina':  [30, 150],
-    'jarjir':     [null, 230],
-    'zaatar':     [null, 250],
-    'amlou-louz': [null, 180],
+    'jarjir':     [130, 230],
+    'zaatar':     [130, 250],
+    'amlou-louz': [50, 100, 180],
+    'energie-royale': [70, 130],
+    'spiruline':   [90],
+    'maca':        [90],
+    'magnesium':   [90],
+    'ashwagandha': [90],
+    'moringa':     [90],
+    'collagene':   [90],
   },
 };
 const PROMO_PHASE = (function () {
