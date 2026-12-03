@@ -1211,6 +1211,8 @@ const PROMO = {
     'amlou-chocolat': [40, 80],
     'amlou-cajou': [70, 130],
     'granola':     [40],
+    'daghmous':    [120, 220],
+    'amlou-courge': [40, 70],
     'jarjir':     [130, 230],
     'zaatar':     [130, 250],
     'amlou-louz': [50, 100, 180],
