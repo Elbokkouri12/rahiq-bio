@@ -72,12 +72,11 @@ const products = {
     nameFr: 'Amlou Amande Au Miel De Citron',
     category: 'أملو',
     price: 220,
-    image: 'assets/images/amlou-louz-1.jpg',
+    image: 'assets/images/amlou-louz-1kg.jpg',
     gallery: [
-      'assets/images/amlou-louz-1.jpg',
+      'assets/images/amlou-louz-1kg.jpg',
       'assets/images/amlou-louz-500g.jpg',
-      'assets/images/amlou-louz-2.jpg',
-      'assets/images/amlou-louz-3.jpg',
+      'assets/images/amlou-louz-250g.jpg',
     ],
     slogan: 'مزيج لوز وعسل حر وزيت أركان طبيعي',
     shortDesc: 'أملو اللوز بعسل الليمون — مزيج طبيعي أصيل من لوز محمص وعسل ليمون طبيعي وزيت أركان غذائي',
@@ -96,9 +95,9 @@ const products = {
     lot: '01-01AMA',
     badge: 'طبيعي 100%',
     sizes: [
-      { label: '250 غرام', price: 60 },
+      { label: '250 غرام', price: 60, image: 'assets/images/amlou-louz-250g.jpg' },
       { label: '500 غرام', price: 120, image: 'assets/images/amlou-louz-500g.jpg' },
-      { label: '1 كيلوغرام', price: 220, image: 'assets/images/amlou-louz-1.jpg' },
+      { label: '1 كيلوغرام', price: 220, image: 'assets/images/amlou-louz-1kg.jpg' },
     ]
   },
   'amlou-courge': {
