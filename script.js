@@ -1221,6 +1221,7 @@ const PROMO = {
     'aachab':      [110, 200],
     'psyllium':    [50],
     'bee-pollen':  [40],
+    'zaytoun':     [23, 46],
     'jarjir':     [130, 230],
     'zaatar':     [130, 250],
     'amlou-louz': [50, 100, 180],
