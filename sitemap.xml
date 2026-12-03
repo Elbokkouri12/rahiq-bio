@@ -107,6 +107,16 @@
     </image:image>
   </url>
   <url>
+    <loc>https://rahiqbio.com/argan</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://rahiqbio.com/assets/images/argan-250ml.jpg</image:loc>
+      <image:title>زيت أركان – Huile d'Argan</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://rahiqbio.com/zaytoun</loc>
     <lastmod>2026-11-17</lastmod>
     <changefreq>weekly</changefreq>

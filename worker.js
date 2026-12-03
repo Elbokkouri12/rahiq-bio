@@ -509,6 +509,32 @@ const PRODUCTS = {
   "soldOut": false,
   "desc": "زيت زيتون طبيعي 100% من صنف لاربيكين (Arbequina) من بني ملال، مطحونة تقليدياً على الحجر — طعم خفيف وفواكهي بلا مرارة قوية — Huile d'Olive Arbequina (1 لتر : 43 DH، 5 لتر : 215 DH). توصيل لجميع مدن المغرب، الدفع عند الاستلام."
  },
+ "argan": {
+  "nameAr": "زيت أركان",
+  "nameFr": "Huile d'Argan",
+  "category": "زيوت طبيعية",
+  "image": "assets/images/argan-250ml.jpg",
+  "shortDesc": "زيت أركان مغربية طبيعية 100% من شجرة الأركان ديال سوس، بلا أي إضافات — طعم فيه نكهة الكركاع المحمص، للفطور والماكلة",
+  "fullDesc": "زيت أركان من Rahiq Bio — زيت طبيعية 100% من شجرة الأركان (Argania spinosa)، الشجرة اللي ما كتنبت فالعالم كامل غير فالجنوب الغربي ديال المغرب: سوس، تارودانت، أكادير والصويرة. منطقة الأركان مصنفة من طرف اليونسكو كمحمية للمحيط الحيوي منذ 1998، والمعارف والتقاليد ديال أركان مسجلة فالتراث الإنساني من 2014. كيفاش كتتصنع؟ كيتجمع ثمر الأركان ملي كيطيح ناضج، كينشف فالشمس، كيتقشر، ومن بعد كيتهرس النواة بالحجر باليد باش تخرج اللوزة اللي فيها — وهادي أصعب مرحلة، وكتديرها النساء فالتعاونيات. اللوز ديال الأركان كيتحمص شوية باش يعطي النكهة ديالو، ومن بعد كيتطحن ويتعصر. باش تخرج لتر واحد ديال الزيت خاص تقريباً 30 حتى 40 كيلو ديال ثمر الأركان، وهادشي علاش كيسميوها \"الذهب السائل\". زيت أركان غنية بفيتامين E والأحماض الدهنية المفيدة (أوميغا 6 و9)، وطعمها فيه نكهة الكركاع المحمص.",
+  "benefits": [
+   "زيت مغربية أصيلة من شجرة كتنبت غير فالمغرب",
+   "غنية بفيتامين E ومضادات الأكسدة",
+   "فيها أوميغا 6 و9 اللي كتدعم صحة القلب",
+   "نكهة الكركاع المحمص — بنينة مع العسل والأملو"
+  ],
+  "ingredients": "زيت أركان طبيعية 100% (Argania spinosa) — بلا إضافات",
+  "usage": "فالفطور مع العسل والخبز — على الكسكس والطاجين بعد الطياب — فالسلاطة — فتحضير الأملو — كتستعمل باردة، ما تقليش بيها على نار قوية باش تحافظ على الفوائد والنكهة",
+  "sizes": [
+   {
+    "label": "250 مل",
+    "price": 135
+   }
+  ],
+  "low": 135,
+  "high": 135,
+  "soldOut": false,
+  "desc": "زيت أركان مغربية طبيعية 100% من شجرة الأركان ديال سوس، بلا أي إضافات — طعم فيه نكهة الكركاع المحمص، للفطور والماكلة — Huile d'Argan (250 مل : 135 DH). توصيل لجميع مدن المغرب، الدفع عند الاستلام."
+ },
  "jarjir": {
   "nameAr": "عسل الجرجير",
   "nameFr": "Miel de Roquette",
@@ -1044,12 +1070,17 @@ const SEO_OVERRIDES = {
   "desc": "زيت الزيتون لاربيكين (Arbequina) من بني ملال، طبيعية 100% ومطحونة على الحجر، طعم خفيف بلا مرارة. 1 لتر بـ 43 درهم و5 لتر بـ 215 درهم. توصيل لجميع مدن المغرب والدفع عند الاستلام.",
   "h1": "زيت الزيتون لاربيكين المغربية – Huile d'Olive Arbequina"
  },
+ "argan": {
+  "title": "زيت أركان المغربية 100% طبيعية – Huile d'Argan Maroc | رحيق بيو",
+  "desc": "زيت أركان مغربية طبيعية 100% من سوس، غنية بفيتامين E، بنكهة الكركاع المحمص. 250 مل بـ 135 درهم. توصيل لجميع مدن المغرب والدفع عند الاستلام.",
+  "h1": "زيت أركان المغربية الطبيعية – Huile d'Argan"
+ },
  "bundle-amlou": {
   "title": "باقة أملو المغربي 5 نكهات – Pack Découverte Amlou Maroc | رحيق بيو",
   "h1": "باقة أملو المغربي 5 نكهات – Pack Découverte Amlou"
  }
 };
-const RELATED = {"jarjir":["kharroub","sidr","daghmous","aachab"],"daghmous":["jarjir","eucalyptus","sidr","kharroub"],"kharroub":["jarjir","daghmous","aachab","limon"],"eucalyptus":["zaatar","sidr","daghmous","aachab"],"sidr":["zaatar","eucalyptus","jarjir","daghmous"],"zaatar":["sidr","eucalyptus","limon","kharroub"],"limon":["zaatar","aachab","kharroub","eucalyptus"],"aachab":["limon","kharroub","zaatar","eucalyptus"],"olive":["arbequina","zaytoun","zaytoun-akhdar","bundle-breakfast"],"arbequina":["olive","zaytoun","zaytoun-akhdar","bundle-breakfast"],"zaytoun":["zaytoun-akhdar","olive","arbequina","bundle-breakfast"],"zaytoun-akhdar":["zaytoun","olive","arbequina","bundle-breakfast"],"shilajit":["bee-pollen","psyllium","energie-royale","granola"],"psyllium":["bee-pollen","shilajit","granola","energie-royale"],"bee-pollen":["shilajit","psyllium","energie-royale","granola"],"energie-royale":["granola","bee-pollen","psyllium","shilajit"],"granola":["energie-royale","bee-pollen","psyllium","shilajit"],"spiruline":["maca","magnesium","ashwagandha","collagene"],"maca":["spiruline","magnesium","ashwagandha","collagene"],"magnesium":["spiruline","maca","ashwagandha","collagene"],"ashwagandha":["spiruline","maca","magnesium","collagene"],"moringa":["spiruline","maca","magnesium","ashwagandha"],"collagene":["spiruline","maca","magnesium","ashwagandha"],"amlou-louz":["amlou-cajou","amlou-chocolat","amlou-cacao","bundle-amlou"],"amlou-courge":["amlou-cajou","amlou-louz","amlou-cacao","bundle-amlou"],"amlou-cajou":["amlou-louz","amlou-chocolat","amlou-courge","bundle-amlou"],"amlou-chocolat":["bundle-amlou","amlou-louz","amlou-cajou","amlou-cacao"],"amlou-cacao":["amlou-louz","amlou-chocolat","amlou-courge","bundle-amlou"],"bundle-amlou":["amlou-chocolat","amlou-louz","amlou-cajou","amlou-courge"],"bundle-breakfast":["bundle-amlou","olive","zaytoun","limon"]};
+const RELATED = {"jarjir":["kharroub","sidr","daghmous","aachab"],"daghmous":["jarjir","eucalyptus","sidr","kharroub"],"kharroub":["jarjir","daghmous","aachab","limon"],"eucalyptus":["zaatar","sidr","daghmous","aachab"],"sidr":["zaatar","eucalyptus","jarjir","daghmous"],"zaatar":["sidr","eucalyptus","limon","kharroub"],"limon":["zaatar","aachab","kharroub","eucalyptus"],"aachab":["limon","kharroub","zaatar","eucalyptus"],"olive":["arbequina","argan","zaytoun","zaytoun-akhdar"],"arbequina":["olive","argan","zaytoun","zaytoun-akhdar"],"argan":["olive","arbequina","zaytoun","zaytoun-akhdar"],"zaytoun":["zaytoun-akhdar","olive","arbequina","bundle-breakfast"],"zaytoun-akhdar":["zaytoun","olive","arbequina","bundle-breakfast"],"shilajit":["bee-pollen","psyllium","energie-royale","granola"],"psyllium":["bee-pollen","shilajit","granola","energie-royale"],"bee-pollen":["shilajit","psyllium","energie-royale","granola"],"energie-royale":["granola","bee-pollen","psyllium","shilajit"],"granola":["energie-royale","bee-pollen","psyllium","shilajit"],"spiruline":["maca","magnesium","ashwagandha","collagene"],"maca":["spiruline","magnesium","ashwagandha","collagene"],"magnesium":["spiruline","maca","ashwagandha","collagene"],"ashwagandha":["spiruline","maca","magnesium","collagene"],"moringa":["spiruline","maca","magnesium","ashwagandha"],"collagene":["spiruline","maca","magnesium","ashwagandha"],"amlou-louz":["amlou-cajou","amlou-chocolat","amlou-cacao","bundle-amlou"],"amlou-courge":["amlou-cajou","amlou-louz","amlou-cacao","bundle-amlou"],"amlou-cajou":["amlou-louz","amlou-chocolat","amlou-courge","bundle-amlou"],"amlou-chocolat":["bundle-amlou","amlou-louz","amlou-cajou","amlou-cacao"],"amlou-cacao":["amlou-louz","amlou-chocolat","amlou-courge","bundle-amlou"],"bundle-amlou":["amlou-chocolat","amlou-louz","amlou-cajou","amlou-courge"],"bundle-breakfast":["bundle-amlou","olive","zaytoun","limon"]};
 // Image alt text: "[product] (الحر) رحيق بيو"
 function productAlt(p) {
   return p.nameAr + (p.category === 'عسل' ? ' الحر' : '') + ' رحيق بيو';

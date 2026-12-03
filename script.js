@@ -533,6 +533,34 @@ const products = {
       { label: '5 لتر', price: 215 },
     ]
   },
+  'argan': {
+    id: 'argan',
+    nameAr: 'زيت أركان',
+    nameFr: "Huile d'Argan",
+    category: 'زيوت طبيعية',
+    price: 135,
+    image: 'assets/images/argan-250ml.jpg',
+    gallery: [
+      'assets/images/argan-250ml.jpg',
+    ],
+    slogan: 'الذهب السائل ديال المغرب — زيت أركان طبيعية 100%',
+    shortDesc: 'زيت أركان مغربية طبيعية 100% من شجرة الأركان ديال سوس، بلا أي إضافات — طعم فيه نكهة الكركاع المحمص، للفطور والماكلة',
+    fullDesc: 'زيت أركان من Rahiq Bio — زيت طبيعية 100% من شجرة الأركان (Argania spinosa)، الشجرة اللي ما كتنبت فالعالم كامل غير فالجنوب الغربي ديال المغرب: سوس، تارودانت، أكادير والصويرة. منطقة الأركان مصنفة من طرف اليونسكو كمحمية للمحيط الحيوي منذ 1998، والمعارف والتقاليد ديال أركان مسجلة فالتراث الإنساني من 2014. كيفاش كتتصنع؟ كيتجمع ثمر الأركان ملي كيطيح ناضج، كينشف فالشمس، كيتقشر، ومن بعد كيتهرس النواة بالحجر باليد باش تخرج اللوزة اللي فيها — وهادي أصعب مرحلة، وكتديرها النساء فالتعاونيات. اللوز ديال الأركان كيتحمص شوية باش يعطي النكهة ديالو، ومن بعد كيتطحن ويتعصر. باش تخرج لتر واحد ديال الزيت خاص تقريباً 30 حتى 40 كيلو ديال ثمر الأركان، وهادشي علاش كيسميوها "الذهب السائل". زيت أركان غنية بفيتامين E والأحماض الدهنية المفيدة (أوميغا 6 و9)، وطعمها فيه نكهة الكركاع المحمص.',
+    benefits: [
+      'زيت مغربية أصيلة من شجرة كتنبت غير فالمغرب',
+      'غنية بفيتامين E ومضادات الأكسدة',
+      'فيها أوميغا 6 و9 اللي كتدعم صحة القلب',
+      'نكهة الكركاع المحمص — بنينة مع العسل والأملو',
+    ],
+    ingredients: 'زيت أركان طبيعية 100% (Argania spinosa) — بلا إضافات',
+    usage: 'فالفطور مع العسل والخبز — على الكسكس والطاجين بعد الطياب — فالسلاطة — فتحضير الأملو — كتستعمل باردة، ما تقليش بيها على نار قوية باش تحافظ على الفوائد والنكهة',
+    storage: 'تُحفظ بعيداً عن الحرارة والضوء — تُغلق القرعة بإحكام بعد الاستعمال',
+    warnings: 'لا توجد مواد مسببة للحساسية • تُحفظ بعيداً عن الأطفال',
+    badge: 'جديد',
+    sizes: [
+      { label: '250 مل', price: 135 },
+    ]
+  },
   'jarjir': {
     id: 'jarjir',
     nameAr: 'عسل الجرجير',
@@ -1029,8 +1057,9 @@ const relatedMap = {
   'zaatar':         ['sidr', 'eucalyptus', 'limon', 'kharroub'],
   'limon':          ['zaatar', 'aachab', 'kharroub', 'eucalyptus'],
   'aachab':         ['limon', 'kharroub', 'zaatar', 'eucalyptus'],
-  'olive':          ['arbequina', 'zaytoun', 'zaytoun-akhdar', 'bundle-breakfast'],
-  'arbequina':      ['olive', 'zaytoun', 'zaytoun-akhdar', 'bundle-breakfast'],
+  'olive':          ['arbequina', 'argan', 'zaytoun', 'zaytoun-akhdar'],
+  'arbequina':      ['olive', 'argan', 'zaytoun', 'zaytoun-akhdar'],
+  'argan':          ['olive', 'arbequina', 'zaytoun', 'zaytoun-akhdar'],
   'zaytoun':        ['zaytoun-akhdar', 'olive', 'arbequina', 'bundle-breakfast'],
   'zaytoun-akhdar': ['zaytoun', 'olive', 'arbequina', 'bundle-breakfast'],
   'shilajit':       ['bee-pollen', 'psyllium', 'energie-royale', 'granola'],
@@ -1110,6 +1139,11 @@ const SEO_PAGES = {
     desc: 'زيت الزيتون لاربيكين (Arbequina) من بني ملال، طبيعية 100% ومطحونة على الحجر، طعم خفيف بلا مرارة. 1 لتر بـ 43 درهم و5 لتر بـ 215 درهم. توصيل لجميع مدن المغرب والدفع عند الاستلام.',
     h1: 'زيت الزيتون لاربيكين المغربية – Huile d\'Olive Arbequina',
   },
+  'argan': {
+    title: 'زيت أركان المغربية 100% طبيعية – Huile d\'Argan Maroc | رحيق بيو',
+    desc: 'زيت أركان مغربية طبيعية 100% من سوس، غنية بفيتامين E، بنكهة الكركاع المحمص. 250 مل بـ 135 درهم. توصيل لجميع مدن المغرب والدفع عند الاستلام.',
+    h1: 'زيت أركان المغربية الطبيعية – Huile d\'Argan',
+  },
   'bundle-amlou': {
     title: 'باقة أملو المغربي 5 نكهات – Pack Découverte Amlou Maroc | رحيق بيو',
     h1: 'باقة أملو المغربي 5 نكهات – Pack Découverte Amlou',
@@ -1170,6 +1204,7 @@ const PROMO = {
   prices: {
     'olive':      [38, 190],
     'arbequina':  [30, 150],
+    'argan':      [115],
     'jarjir':     [130, 230],
     'zaatar':     [130, 250],
     'amlou-louz': [50, 100, 180],
@@ -2691,7 +2726,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
 // ===== MAINTENANCE MODE — تعطيل المنتجات مؤقتاً (ماعدا المنتجات الجاهزة) =====
 (function applyMaintenance() {
-  const liveProducts = ['jarjir', 'daghmous', 'kharroub', 'eucalyptus', 'sidr', 'zaatar', 'limon', 'aachab', 'olive', 'arbequina', 'zaytoun', 'zaytoun-akhdar', 'shilajit', 'psyllium', 'bee-pollen', 'bundle-breakfast', 'granola', 'energie-royale', 'amlou-cacao', 'amlou-louz', 'amlou-courge', 'amlou-cajou', 'amlou-chocolat', 'bundle-amlou', 'spiruline', 'maca', 'magnesium', 'ashwagandha', 'moringa', 'collagene'];
+  const liveProducts = ['jarjir', 'daghmous', 'kharroub', 'eucalyptus', 'sidr', 'zaatar', 'limon', 'aachab', 'olive', 'arbequina', 'argan', 'zaytoun', 'zaytoun-akhdar', 'shilajit', 'psyllium', 'bee-pollen', 'bundle-breakfast', 'granola', 'energie-royale', 'amlou-cacao', 'amlou-louz', 'amlou-courge', 'amlou-cajou', 'amlou-chocolat', 'bundle-amlou', 'spiruline', 'maca', 'magnesium', 'ashwagandha', 'moringa', 'collagene'];
   document.querySelectorAll('.product-card').forEach(card => {
     const pid = card.dataset.product;
     if (!liveProducts.includes(pid)) {
