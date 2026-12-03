@@ -74,6 +74,7 @@ const products = {
     image: 'assets/images/amlou-louz-1.jpg',
     gallery: [
       'assets/images/amlou-louz-1.jpg',
+      'assets/images/amlou-louz-500g.jpg',
       'assets/images/amlou-louz-2.jpg',
       'assets/images/amlou-louz-3.jpg',
     ],
@@ -95,8 +96,8 @@ const products = {
     badge: 'طبيعي 100%',
     sizes: [
       { label: '250 غرام', price: 60 },
-      { label: '500 غرام', price: 120 },
-      { label: '1 كيلوغرام', price: 220 },
+      { label: '500 غرام', price: 120, image: 'assets/images/amlou-louz-500g.jpg' },
+      { label: '1 كيلوغرام', price: 220, image: 'assets/images/amlou-louz-1.jpg' },
     ]
   },
   'amlou-courge': {
