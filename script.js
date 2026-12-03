@@ -635,9 +635,9 @@ const products = {
     nameFr: 'Granola Nuts Mix',
     category: 'مكملات طبيعية',
     price: 45,
-    image: 'assets/images/granola-250g.jpg',
+    image: 'assets/images/granola-250g-v2.jpg',
     gallery: [
-      'assets/images/granola-250g.jpg',
+      'assets/images/granola-250g-v2.jpg',
     ],
     slogan: '100% طبيعي — فطور صحي بالمكسرات',
     shortDesc: 'جرانولا طبيعية 100% بالمكسرات والبذور — فطور صحي لذيذ يمنحك الطاقة والنشاط طوال اليوم',
@@ -655,7 +655,7 @@ const products = {
     lot: '01-01GRA',
     badge: 'طبيعي 100%',
     sizes: [
-      { label: '250 غرام', price: 45, image: 'assets/images/granola-250g.jpg' },
+      { label: '250 غرام', price: 45, image: 'assets/images/granola-250g-v2.jpg' },
     ]
   },
   'bundle-amlou': {
