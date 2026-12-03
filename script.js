@@ -1207,6 +1207,8 @@ const PROMO = {
     'arbequina':  [30, 150],
     'argan':      [115],
     'bundle-amlou': [200],
+    'sidr':        [110, 200],
+    'amlou-chocolat': [40, 80],
     'jarjir':     [130, 230],
     'zaatar':     [130, 250],
     'amlou-louz': [50, 100, 180],
