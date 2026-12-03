@@ -466,9 +466,9 @@ const products = {
     nameFr: "Huile d'Olive",
     category: 'زيوت طبيعية',
     price: 250,
-    image: 'assets/images/olive-2.jpg',
+    image: 'assets/images/olive-5l-menara.jpg',
     gallery: [
-      'assets/images/olive-2.jpg',
+      'assets/images/olive-5l-menara.jpg',
       'assets/images/olive-1.jpg',
     ],
     slogan: '100% طحن تقليدي بالبارد — بني ملال',
@@ -487,7 +487,7 @@ const products = {
     badge: 'طبيعي 100%',
     sizes: [
       { label: '1 لتر', price: 50, image: 'assets/images/olive-1.jpg' },
-      { label: '5 لتر', price: 250, image: 'assets/images/olive-2.jpg' }
+      { label: '5 لتر', price: 250, image: 'assets/images/olive-5l-menara.jpg' }
     ],
     videos: [
       'assets/videos/olive-1.mp4',
@@ -500,6 +500,35 @@ const products = {
       'assets/videos/olive-7.mp4',
       'assets/videos/olive-8.mp4',
       'assets/videos/olive-9.mp4',
+    ]
+  },
+  'arbequina': {
+    id: 'arbequina',
+    nameAr: 'زيت الزيتون لاربيكين',
+    nameFr: "Huile d'Olive Arbequina",
+    category: 'زيوت طبيعية',
+    price: 215,
+    image: 'assets/images/arbequina-5l.jpg',
+    gallery: [
+      'assets/images/arbequina-5l.jpg',
+    ],
+    slogan: 'زيت زيتون خفيفة وفواكهية — صنف لاربيكين من بني ملال',
+    shortDesc: 'زيت زيتون طبيعي 100% من صنف لاربيكين (Arbequina) من بني ملال، مطحونة تقليدياً على الحجر — طعم خفيف وفواكهي بلا مرارة قوية',
+    fullDesc: 'زيت الزيتون لاربيكين من Rahiq Bio — زيت زيتون طبيعي 100% من بني ملال، مستخرجة من زيتون صنف لاربيكين (Arbequina) ومطحونة تقليدياً على الحجر بالبارد، بلا أي إضافات. لاربيكين صنف أصلو من منطقة أربيكا فكتالونيا (إسبانيا)، وولا كيتزرع بزاف فالمغرب. حبتو صغيرة، والزيت ديالو معروفة بلونها الذهبي المخضّر وبطعمها الخفيف والفواكهي، فيها ريحة التفاح الأخضر واللوز، وبلا مرارة ولا حرارة قوية فالحلق بحال الزيت البلدية (المنارة والحوزية). داكشي علاش كتعجب اللي كيبغيو زيت زيتون رطبة، وكتصلح بزاف للدراري الصغار. مثالية على السلاطة، مع الخبز فالفطور، فالمايونيز والحلويات، وحتى فالطبخ على نار متوسطة.',
+    benefits: [
+      'طعم خفيف وفواكهي بلا مرارة قوية',
+      'غنية بالدهون الصحية وكتدعم صحة القلب',
+      'فيها مضادات الأكسدة',
+      'مفيدة للبشرة والشعر',
+    ],
+    ingredients: 'زيت زيتون طبيعي 100% من صنف لاربيكين (Arbequina) — بني ملال',
+    usage: 'على السلاطة والخضرة المطيبة — مع الخبز فالفطور — فالمايونيز والصلصات والحلويات — فالطبخ على نار متوسطة',
+    storage: 'تُحفظ بعيداً عن الحرارة والضوء — تُغلق العبوة بإحكام بعد الاستعمال — يُفضَّل استهلاكها خلال السنة الأولى باش تحافظ على نكهتها الفواكهية',
+    warnings: 'لا توجد مواد مسببة للحساسية • تُحفظ بعيداً عن الأطفال',
+    badge: 'جديد',
+    sizes: [
+      { label: '1 لتر', price: 43 },
+      { label: '5 لتر', price: 215 },
     ]
   },
   'jarjir': {
@@ -998,9 +1027,10 @@ const relatedMap = {
   'zaatar':         ['sidr', 'eucalyptus', 'limon', 'kharroub'],
   'limon':          ['zaatar', 'aachab', 'kharroub', 'eucalyptus'],
   'aachab':         ['limon', 'kharroub', 'zaatar', 'eucalyptus'],
-  'olive':          ['zaytoun', 'zaytoun-akhdar', 'bundle-breakfast'],
-  'zaytoun':        ['zaytoun-akhdar', 'olive', 'bundle-breakfast'],
-  'zaytoun-akhdar': ['zaytoun', 'olive', 'bundle-breakfast'],
+  'olive':          ['arbequina', 'zaytoun', 'zaytoun-akhdar', 'bundle-breakfast'],
+  'arbequina':      ['olive', 'zaytoun', 'zaytoun-akhdar', 'bundle-breakfast'],
+  'zaytoun':        ['zaytoun-akhdar', 'olive', 'arbequina', 'bundle-breakfast'],
+  'zaytoun-akhdar': ['zaytoun', 'olive', 'arbequina', 'bundle-breakfast'],
   'shilajit':       ['bee-pollen', 'psyllium', 'energie-royale', 'granola'],
   'psyllium':       ['bee-pollen', 'shilajit', 'granola', 'energie-royale'],
   'bee-pollen':     ['shilajit', 'psyllium', 'energie-royale', 'granola'],
@@ -1073,6 +1103,11 @@ const SEO_PAGES = {
     title: 'زيتون أخضر طري للترقاد 3كغ – Olives Vertes Fraîches à Préparer Maroc | رحيق بيو',
     h1: 'زيتون أخضر طري للترقاد 3كغ – Olives Vertes Fraîches à Préparer',
   },
+  'arbequina': {
+    title: 'زيت الزيتون لاربيكين المغربية 100% طبيعية – Huile d\'Olive Arbequina Maroc | رحيق بيو',
+    desc: 'زيت الزيتون لاربيكين (Arbequina) من بني ملال، طبيعية 100% ومطحونة على الحجر، طعم خفيف بلا مرارة. 1 لتر بـ 43 درهم و5 لتر بـ 215 درهم. توصيل لجميع مدن المغرب والدفع عند الاستلام.',
+    h1: 'زيت الزيتون لاربيكين المغربية – Huile d\'Olive Arbequina',
+  },
   'bundle-amlou': {
     title: 'باقة أملو المغربي 5 نكهات – Pack Découverte Amlou Maroc | رحيق بيو',
     h1: 'باقة أملو المغربي 5 نكهات – Pack Découverte Amlou',
@@ -1107,6 +1142,112 @@ function productFaq(p) {
   }
   return faq;
 }
+
+// ===== PROMO WEEK-END — switches itself on/off by date (Morocco time, UTC+1) =====
+// Before `start`: normal prices + "Saturday & Sunday only: X DH" teaser.
+// Between start and end: old price struck through, promo price is what gets ordered.
+// After `end`: everything back to normal, nothing to remove by hand.
+// Preview any phase with ?promo=soon | live | off
+const PROMO = {
+  start: new Date('2026-12-05T00:00:00+01:00'),
+  end:   new Date('2026-12-06T23:59:59+01:00'),
+  name:  'برومو السبت والأحد 5 و 6 دجنبر',
+  short: 'السبت والأحد 5 و 6 دجنبر',
+  perks: [
+    'تخفيضات على جميع المنتجات',
+    'هدية لأول 100 زبون فالمحل',
+    'طومبولة بـ 3 جوائز كبار: لابادورة LG، تلفازة Samsung 32 بوصة، وقسيمة شراء بـ 1000 درهم من منتجات رحيق بيو',
+    'التوصيل فطنجة بـ 10 دراهم',
+  ],
+  // product id → promo price for each size, in the same order as its `sizes`
+  prices: {
+    'olive':     [38, 190],
+    'arbequina': [30, 150],
+  },
+};
+const PROMO_PHASE = (function () {
+  try {
+    const q = new URLSearchParams(location.search).get('promo');
+    if (q === 'soon' || q === 'live' || q === 'off') return q;
+  } catch (e) {}
+  const now = new Date();
+  return now < PROMO.start ? 'soon' : (now <= PROMO.end ? 'live' : 'off');
+})();
+(function applyPromoPrices() {
+  if (PROMO_PHASE === 'off') return;
+  for (const id in PROMO.prices) {
+    const p = products[id];
+    if (!p) continue;
+    p.sizes.forEach((sz, i) => {
+      const pp = PROMO.prices[id][i];
+      if (pp == null || pp >= sz.price) return;
+      sz.promoPrice = pp;
+      if (PROMO_PHASE === 'live') { sz.oldPrice = sz.price; sz.price = pp; }
+    });
+  }
+})();
+function hasPromo(p) { return p.sizes.some(sz => sz.promoPrice != null); }
+
+function promoPerksHtml() {
+  return `<ul class="promo-perks">${PROMO.perks.map(x => `<li>${x}</li>`).join('')}</ul>`;
+}
+
+// Box on the product page: this product's promo prices + the prizes
+function promoBoxHtml(p) {
+  if (PROMO_PHASE === 'off') return '';
+  let deal = '';
+  if (hasPromo(p)) {
+    const rows = p.sizes.filter(sz => sz.promoPrice != null).map(sz => PROMO_PHASE === 'live'
+      ? `<span>${sz.label}: <s>${sz.oldPrice}</s> <b>${sz.price} درهم</b></span>`
+      : `<span>${sz.label}: <b>${sz.promoPrice} درهم</b> بدل ${sz.price}</span>`).join('');
+    deal = `<p class="promo-box-deal">${PROMO_PHASE === 'live' ? '🔥 ثمن البرومو صالح حتى الأحد 6 دجنبر' : '🔥 ' + PROMO.short + ' فقط:'}</p><div class="promo-box-rows">${rows}</div>`;
+  }
+  return `<div class="promo-box"><p class="promo-box-title">🎉 ${PROMO.name}</p>${deal}${promoPerksHtml()}</div>`;
+}
+
+// Homepage banner + store cards
+(function decoratePromo() {
+  if (PROMO_PHASE === 'off') return;
+  const grid = document.getElementById('productsGrid');
+  if (grid) grid.insertAdjacentHTML('beforebegin', `
+    <div class="promo-banner">
+      <p class="promo-banner-kicker">${PROMO_PHASE === 'live' ? 'البرومو بدا! 🔥' : 'البرومو التاريخي ديال رحيق بيو'}</p>
+      <p class="promo-banner-date">السبت والأحد <b>5 و 6 دجنبر</b></p>
+      ${promoPerksHtml()}
+      <p class="promo-banner-where">📍 رحيق بيو • طنجة</p>
+    </div>`);
+
+  document.querySelectorAll('.product-card').forEach(card => {
+    const p = products[card.dataset.product];
+    if (!p || !hasPromo(p)) return;
+    const btns = card.querySelectorAll('.variant-btn');
+    btns.forEach((btn, i) => {
+      const sz = p.sizes[i];
+      if (!sz || sz.promoPrice == null) return;
+      if (PROMO_PHASE === 'live') {
+        btn.dataset.price = sz.price;
+        btn.dataset.origPrice = sz.oldPrice;
+        btn.textContent = btn.textContent.replace(/\d+\s*د/, sz.price + 'د');
+      } else {
+        btn.dataset.promo = sz.promoPrice;
+      }
+    });
+    const active = card.querySelector('.variant-btn.active') || btns[0];
+    const badges = card.querySelector('.product-badge-wrap');
+    if (badges) badges.insertAdjacentHTML('beforeend', '<span class="badge-promo">برومو 5 و 6 دجنبر</span>');
+    if (PROMO_PHASE === 'live') {
+      const priceEl = card.querySelector('.price-val');
+      if (priceEl && active) priceEl.textContent = active.dataset.price;
+      const wrap = card.querySelector('.product-price-wrap');
+      if (wrap && active && active.dataset.origPrice) wrap.insertAdjacentHTML('afterbegin',
+        `<span class="price-orig"><span class="price-orig-val">${active.dataset.origPrice}</span> <span class="price-orig-cur">درهم</span></span>`);
+    } else {
+      const footer = card.querySelector('.product-footer');
+      if (footer && active && active.dataset.promo) footer.insertAdjacentHTML('beforebegin',
+        `<div class="promo-teaser">🔥 السبت والأحد بـ <b class="promo-teaser-val">${active.dataset.promo}</b> درهم</div>`);
+    }
+  });
+})();
 
 const moroccanCities = [
   'الدار البيضاء','الرباط','مراكش','فاس','طنجة','أكادير','مكناس','وجدة','القنيطرة','تطوان',
@@ -1144,6 +1285,8 @@ function selectSize(productId, sizeIdx) {
   });
   const priceEl = document.getElementById(`lp-price-${productId}`);
   if (priceEl) priceEl.textContent = p.sizes[sizeIdx].price.toLocaleString('ar-MA');
+  const oldEl = document.getElementById(`lp-old-${productId}`);
+  if (oldEl) oldEl.textContent = p.sizes[sizeIdx].oldPrice ? p.sizes[sizeIdx].oldPrice + ' درهم' : '';
   const qty = parseInt(document.getElementById(`qty_${productId}`)?.value) || 1;
   updateTotal(p.sizes[sizeIdx].price, qty, productId);
   // Switch main image if size has a dedicated image
@@ -1302,7 +1445,7 @@ function buildProductLanding(p) {
     <button type="button" class="lp-v2-size-btn${i === defaultIdx ? ' active' : ''}"
       data-pid="${p.id}" data-idx="${i}" onclick="selectSize('${p.id}',${i})">
       <span class="lp-v2-size-w">${s.label}</span>
-      <span class="lp-v2-size-p">${s.price} درهم</span>
+      <span class="lp-v2-size-p">${s.oldPrice ? `<s class="lp-old">${s.oldPrice}</s> ` : ''}${s.price} درهم</span>
     </button>`).join('');
 
   const benefitIcons = [
@@ -1377,8 +1520,11 @@ function buildProductLanding(p) {
         <div class="lp-v2-price-row">
           <span class="lp-v2-price" id="lp-price-${p.id}">${defaultPrice}</span>
           <span class="lp-v2-cur">درهم</span>
+          <s class="lp-v2-oldprice" id="lp-old-${p.id}">${p.sizes[defaultIdx].oldPrice ? p.sizes[defaultIdx].oldPrice + ' درهم' : ''}</s>
           <span class="lp-v2-cod"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg> الدفع عند الاستلام</span>
         </div>
+
+        ${promoBoxHtml(p)}
 
         <!-- Benefits as grid box -->
         <div class="lp-v2-ben-grid">
@@ -2401,6 +2547,8 @@ document.addEventListener('click', function(e) {
   if (origValEl && btn.dataset.origPrice) {
     origValEl.textContent = btn.dataset.origPrice;
   }
+  const teaserEl = card.querySelector('.promo-teaser-val');
+  if (teaserEl && btn.dataset.promo) teaserEl.textContent = btn.dataset.promo;
   updateSoldOutState(card);
 });
 
@@ -2413,7 +2561,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
 // ===== MAINTENANCE MODE — تعطيل المنتجات مؤقتاً (ماعدا المنتجات الجاهزة) =====
 (function applyMaintenance() {
-  const liveProducts = ['jarjir', 'daghmous', 'kharroub', 'eucalyptus', 'sidr', 'zaatar', 'limon', 'aachab', 'olive', 'zaytoun', 'zaytoun-akhdar', 'shilajit', 'psyllium', 'bee-pollen', 'bundle-breakfast', 'granola', 'energie-royale', 'amlou-cacao', 'amlou-louz', 'amlou-courge', 'amlou-cajou', 'amlou-chocolat', 'bundle-amlou', 'spiruline', 'maca', 'magnesium', 'ashwagandha', 'moringa', 'collagene'];
+  const liveProducts = ['jarjir', 'daghmous', 'kharroub', 'eucalyptus', 'sidr', 'zaatar', 'limon', 'aachab', 'olive', 'arbequina', 'zaytoun', 'zaytoun-akhdar', 'shilajit', 'psyllium', 'bee-pollen', 'bundle-breakfast', 'granola', 'energie-royale', 'amlou-cacao', 'amlou-louz', 'amlou-courge', 'amlou-cajou', 'amlou-chocolat', 'bundle-amlou', 'spiruline', 'maca', 'magnesium', 'ashwagandha', 'moringa', 'collagene'];
   document.querySelectorAll('.product-card').forEach(card => {
     const pid = card.dataset.product;
     if (!liveProducts.includes(pid)) {

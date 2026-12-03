@@ -449,7 +449,7 @@ const PRODUCTS = {
   "nameAr": "زيت الزيتون الطبيعي",
   "nameFr": "Huile d'Olive",
   "category": "زيوت طبيعية",
-  "image": "assets/images/olive-2.jpg",
+  "image": "assets/images/olive-5l-menara.jpg",
   "shortDesc": "زيت زيتون طبيعي 100% من منطقة بني ملال — استخراج تقليدي بالمعصرة الحجرية، يحافظ على جودته العالية ونكهته الأصيلة",
   "fullDesc": "زيت الزيتون من Rahiq Bio هو زيت زيتون طبيعي 100% من منطقة بني ملال. نوعية الزيتون المنسارة والحوزية يتم استخراجه بطريقة تقليدية باستخدام المعصرة الحجرية، طحن التقليدي بالبارد مما يحافظ على جودته العالية ونكهته الأصيلة. بدون أي إضافات أو مواد حافظة.",
   "benefits": [
@@ -474,6 +474,36 @@ const PRODUCTS = {
   "high": 250,
   "soldOut": false,
   "desc": "زيت زيتون طبيعي 100% من منطقة بني ملال — استخراج تقليدي بالمعصرة الحجرية، يحافظ على جودته العالية ونكهته الأصيلة — Huile d'Olive (1 لتر : 50 DH، 5 لتر : 250 DH). توصيل لجميع مدن المغرب، الدفع عند الاستلام."
+ },
+ "arbequina": {
+  "nameAr": "زيت الزيتون لاربيكين",
+  "nameFr": "Huile d'Olive Arbequina",
+  "category": "زيوت طبيعية",
+  "image": "assets/images/arbequina-5l.jpg",
+  "shortDesc": "زيت زيتون طبيعي 100% من صنف لاربيكين (Arbequina) من بني ملال، مطحونة تقليدياً على الحجر — طعم خفيف وفواكهي بلا مرارة قوية",
+  "fullDesc": "زيت الزيتون لاربيكين من Rahiq Bio — زيت زيتون طبيعي 100% من بني ملال، مستخرجة من زيتون صنف لاربيكين (Arbequina) ومطحونة تقليدياً على الحجر بالبارد، بلا أي إضافات. لاربيكين صنف أصلو من منطقة أربيكا فكتالونيا (إسبانيا)، وولا كيتزرع بزاف فالمغرب. حبتو صغيرة، والزيت ديالو معروفة بلونها الذهبي المخضّر وبطعمها الخفيف والفواكهي، فيها ريحة التفاح الأخضر واللوز، وبلا مرارة ولا حرارة قوية فالحلق بحال الزيت البلدية (المنارة والحوزية). داكشي علاش كتعجب اللي كيبغيو زيت زيتون رطبة، وكتصلح بزاف للدراري الصغار. مثالية على السلاطة، مع الخبز فالفطور، فالمايونيز والحلويات، وحتى فالطبخ على نار متوسطة.",
+  "benefits": [
+   "طعم خفيف وفواكهي بلا مرارة قوية",
+   "غنية بالدهون الصحية وكتدعم صحة القلب",
+   "فيها مضادات الأكسدة",
+   "مفيدة للبشرة والشعر"
+  ],
+  "ingredients": "زيت زيتون طبيعي 100% من صنف لاربيكين (Arbequina) — بني ملال",
+  "usage": "على السلاطة والخضرة المطيبة — مع الخبز فالفطور — فالمايونيز والصلصات والحلويات — فالطبخ على نار متوسطة",
+  "sizes": [
+   {
+    "label": "1 لتر",
+    "price": 43
+   },
+   {
+    "label": "5 لتر",
+    "price": 215
+   }
+  ],
+  "low": 43,
+  "high": 215,
+  "soldOut": false,
+  "desc": "زيت زيتون طبيعي 100% من صنف لاربيكين (Arbequina) من بني ملال، مطحونة تقليدياً على الحجر — طعم خفيف وفواكهي بلا مرارة قوية — Huile d'Olive Arbequina (1 لتر : 43 DH، 5 لتر : 215 DH). توصيل لجميع مدن المغرب، الدفع عند الاستلام."
  },
  "jarjir": {
   "nameAr": "عسل الجرجير",
@@ -1005,12 +1035,17 @@ const SEO_OVERRIDES = {
   "title": "زيتون أخضر طري للترقاد 3كغ – Olives Vertes Fraîches à Préparer Maroc | رحيق بيو",
   "h1": "زيتون أخضر طري للترقاد 3كغ – Olives Vertes Fraîches à Préparer"
  },
+ "arbequina": {
+  "title": "زيت الزيتون لاربيكين المغربية 100% طبيعية – Huile d'Olive Arbequina Maroc | رحيق بيو",
+  "desc": "زيت الزيتون لاربيكين (Arbequina) من بني ملال، طبيعية 100% ومطحونة على الحجر، طعم خفيف بلا مرارة. 1 لتر بـ 43 درهم و5 لتر بـ 215 درهم. توصيل لجميع مدن المغرب والدفع عند الاستلام.",
+  "h1": "زيت الزيتون لاربيكين المغربية – Huile d'Olive Arbequina"
+ },
  "bundle-amlou": {
   "title": "باقة أملو المغربي 5 نكهات – Pack Découverte Amlou Maroc | رحيق بيو",
   "h1": "باقة أملو المغربي 5 نكهات – Pack Découverte Amlou"
  }
 };
-const RELATED = {"jarjir":["kharroub","sidr","daghmous","aachab"],"daghmous":["jarjir","eucalyptus","sidr","kharroub"],"kharroub":["jarjir","daghmous","aachab","limon"],"eucalyptus":["zaatar","sidr","daghmous","aachab"],"sidr":["zaatar","eucalyptus","jarjir","daghmous"],"zaatar":["sidr","eucalyptus","limon","kharroub"],"limon":["zaatar","aachab","kharroub","eucalyptus"],"aachab":["limon","kharroub","zaatar","eucalyptus"],"olive":["zaytoun","zaytoun-akhdar","bundle-breakfast"],"zaytoun":["zaytoun-akhdar","olive","bundle-breakfast"],"zaytoun-akhdar":["zaytoun","olive","bundle-breakfast"],"shilajit":["bee-pollen","psyllium","energie-royale","granola"],"psyllium":["bee-pollen","shilajit","granola","energie-royale"],"bee-pollen":["shilajit","psyllium","energie-royale","granola"],"energie-royale":["granola","bee-pollen","psyllium","shilajit"],"granola":["energie-royale","bee-pollen","psyllium","shilajit"],"spiruline":["maca","magnesium","ashwagandha","collagene"],"maca":["spiruline","magnesium","ashwagandha","collagene"],"magnesium":["spiruline","maca","ashwagandha","collagene"],"ashwagandha":["spiruline","maca","magnesium","collagene"],"moringa":["spiruline","maca","magnesium","ashwagandha"],"collagene":["spiruline","maca","magnesium","ashwagandha"],"amlou-louz":["amlou-cajou","amlou-chocolat","amlou-cacao","bundle-amlou"],"amlou-courge":["amlou-cajou","amlou-louz","amlou-cacao","bundle-amlou"],"amlou-cajou":["amlou-louz","amlou-chocolat","amlou-courge","bundle-amlou"],"amlou-chocolat":["bundle-amlou","amlou-louz","amlou-cajou","amlou-cacao"],"amlou-cacao":["amlou-louz","amlou-chocolat","amlou-courge","bundle-amlou"],"bundle-amlou":["amlou-chocolat","amlou-louz","amlou-cajou","amlou-courge"],"bundle-breakfast":["bundle-amlou","olive","zaytoun","limon"]};
+const RELATED = {"jarjir":["kharroub","sidr","daghmous","aachab"],"daghmous":["jarjir","eucalyptus","sidr","kharroub"],"kharroub":["jarjir","daghmous","aachab","limon"],"eucalyptus":["zaatar","sidr","daghmous","aachab"],"sidr":["zaatar","eucalyptus","jarjir","daghmous"],"zaatar":["sidr","eucalyptus","limon","kharroub"],"limon":["zaatar","aachab","kharroub","eucalyptus"],"aachab":["limon","kharroub","zaatar","eucalyptus"],"olive":["arbequina","zaytoun","zaytoun-akhdar","bundle-breakfast"],"arbequina":["olive","zaytoun","zaytoun-akhdar","bundle-breakfast"],"zaytoun":["zaytoun-akhdar","olive","arbequina","bundle-breakfast"],"zaytoun-akhdar":["zaytoun","olive","arbequina","bundle-breakfast"],"shilajit":["bee-pollen","psyllium","energie-royale","granola"],"psyllium":["bee-pollen","shilajit","granola","energie-royale"],"bee-pollen":["shilajit","psyllium","energie-royale","granola"],"energie-royale":["granola","bee-pollen","psyllium","shilajit"],"granola":["energie-royale","bee-pollen","psyllium","shilajit"],"spiruline":["maca","magnesium","ashwagandha","collagene"],"maca":["spiruline","magnesium","ashwagandha","collagene"],"magnesium":["spiruline","maca","ashwagandha","collagene"],"ashwagandha":["spiruline","maca","magnesium","collagene"],"moringa":["spiruline","maca","magnesium","ashwagandha"],"collagene":["spiruline","maca","magnesium","ashwagandha"],"amlou-louz":["amlou-cajou","amlou-chocolat","amlou-cacao","bundle-amlou"],"amlou-courge":["amlou-cajou","amlou-louz","amlou-cacao","bundle-amlou"],"amlou-cajou":["amlou-louz","amlou-chocolat","amlou-courge","bundle-amlou"],"amlou-chocolat":["bundle-amlou","amlou-louz","amlou-cajou","amlou-cacao"],"amlou-cacao":["amlou-louz","amlou-chocolat","amlou-courge","bundle-amlou"],"bundle-amlou":["amlou-chocolat","amlou-louz","amlou-cajou","amlou-courge"],"bundle-breakfast":["bundle-amlou","olive","zaytoun","limon"]};
 // Image alt text: "[product] (الحر) رحيق بيو"
 function productAlt(p) {
   return p.nameAr + (p.category === 'عسل' ? ' الحر' : '') + ' رحيق بيو';

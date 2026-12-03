@@ -88,12 +88,22 @@
   </url>
   <url>
     <loc>https://rahiqbio.com/olive</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://rahiqbio.com/assets/images/olive-2.jpg</image:loc>
+      <image:loc>https://rahiqbio.com/assets/images/olive-5l-menara.jpg</image:loc>
       <image:title>زيت الزيتون الطبيعي – Huile d'Olive</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://rahiqbio.com/arbequina</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://rahiqbio.com/assets/images/arbequina-5l.jpg</image:loc>
+      <image:title>زيت الزيتون لاربيكين – Huile d'Olive Arbequina</image:title>
     </image:image>
   </url>
   <url>
