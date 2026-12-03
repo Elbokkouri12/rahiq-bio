@@ -1194,7 +1194,7 @@ const PROMO = {
     '🎰 طومبولة: لابادورة LG • تلفازة Samsung • قسيمة 1000 درهم',
     '🚚 التوصيل فطنجة بـ 10 دراهم',
   ],
-  // Prize videos: small looping preview in the hero + promo strip, full video with sound on tap
+  // Prize videos: small looping preview in the promo strip, full video with sound on tap
   videos: [
     { src: 'assets/videos/promo-prizes-1.mp4', preview: 'assets/videos/promo-prizes-1-preview.mp4', poster: 'assets/images/promo-prizes-1.jpg', label: 'الجوائز 🎁' },
     { src: 'assets/videos/promo-prizes-2.mp4', preview: 'assets/videos/promo-prizes-2-preview.mp4', poster: 'assets/images/promo-prizes-2.jpg', label: 'الطومبولة 🎰' },
@@ -1311,17 +1311,6 @@ const BALLOON_SVG = (c) => `<svg viewBox="0 0 40 64" aria-hidden="true"><ellipse
 (function decoratePromo() {
   if (PROMO_PHASE === 'off') return;
   document.documentElement.classList.add('promo-on');
-  const heroAnchor = document.querySelector('.hero-content .hero-badge-ticker');
-  if (heroAnchor && PROMO.videos.length) heroAnchor.insertAdjacentHTML('afterend', `
-    <div class="promo-hero">
-      ${promoReelsHtml('hero')}
-      <div class="promo-hero-text">
-        <b>🎉 ${PROMO.name}</b>
-        <span>${PROMO.short}</span>
-        <small>🎰 ${PROMO.prizesLine}</small>
-        <a href="#products">🛒 اطلب بثمن البرومو ←</a>
-      </div>
-    </div>`);
   const grid = document.getElementById('productsGrid');
   if (grid) grid.insertAdjacentHTML('beforebegin', `
     <div class="promo-strip">
