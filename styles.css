@@ -4692,3 +4692,34 @@ a.lp-upsell-card { display: block; color: inherit; text-decoration: none; }
   .promo-sticker b { font-size: 14px; }
 }
 @media (prefers-reduced-motion: reduce) { .promo-balloon { animation: none; } }
+/* Prize videos: story-style bubbles + full-screen player */
+.promo-reels { display: flex; justify-content: center; gap: 14px; }
+.promo-reel { background: none; border: 0; padding: 0; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; color: inherit; font-family: inherit; }
+.promo-reel-ring { position: relative; display: block; width: 74px; height: 74px; padding: 3px; border-radius: 50%; background: conic-gradient(#ffd84d, #e63946, #ff7aa2, #ffd84d); animation: promoPulse 2.2s ease-in-out infinite; }
+.promo-reel-ring video { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; border: 2px solid #fff; background: #222; }
+.promo-reel-ring i { position: absolute; bottom: 0; left: 0; width: 22px; height: 22px; border-radius: 50%; background: #c8102e; color: #fff; font-style: normal; font-size: 10px; display: flex; align-items: center; justify-content: center; border: 2px solid #fff; }
+.promo-reel-label { font-size: 12px; font-weight: 800; }
+@keyframes promoPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+.promo-reels--strip { margin-top: 10px; }
+.promo-reels--strip .promo-reel-ring { width: 64px; height: 64px; }
+.promo-hero { display: flex; align-items: center; gap: 14px; margin: 14px auto 0; max-width: 520px; padding: 12px 14px; background: rgba(143,10,31,.88); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); border: 1.5px solid rgba(255,216,77,.6); border-radius: 18px; color: #fff; text-align: right; box-shadow: 0 10px 28px rgba(0,0,0,.25); }
+.promo-hero-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.promo-hero-text b { color: #ffd84d; font-size: 14px; }
+.promo-hero-text span { font-size: 17px; font-weight: 900; }
+.promo-hero-text small { font-size: 12px; font-weight: 700; line-height: 1.5; opacity: .95; }
+.promo-hero-text a { align-self: flex-start; margin-top: 4px; padding: 6px 14px; background: #ffd84d; color: #5a0614; border-radius: 999px; font-size: 13px; font-weight: 900; text-decoration: none; }
+.promo-hero .promo-reels { gap: 10px; flex-shrink: 0; }
+.promo-hero .promo-reel-ring { width: 66px; height: 66px; }
+.promo-player { position: fixed; inset: 0; z-index: 10000; background: rgba(0,0,0,.85); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.promo-player-box { position: relative; width: min(380px, 100%); max-height: 100%; display: flex; flex-direction: column; gap: 10px; text-align: center; color: #fff; }
+.promo-player-box video { width: 100%; max-height: 68vh; border-radius: 16px; background: #000; object-fit: contain; }
+.promo-player-x { position: absolute; top: -6px; left: -6px; z-index: 2; width: 38px; height: 38px; border-radius: 50%; border: 0; background: #fff; color: #222; font-size: 24px; line-height: 1; cursor: pointer; }
+.promo-player-text { margin: 0; font-size: 14px; font-weight: 700; line-height: 1.6; }
+.promo-player-text b { color: #ffd84d; }
+.promo-player-cta { display: block; padding: 12px; background: #c8102e; color: #fff; border-radius: 14px; font-weight: 900; text-decoration: none; }
+@media (max-width: 767px) {
+  .promo-hero { margin-left: 12px; margin-right: 12px; padding: 10px 12px; gap: 10px; }
+  .promo-hero .promo-reel-ring { width: 58px; height: 58px; }
+  .promo-hero-text span { font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) { .promo-reel-ring { animation: none; } }

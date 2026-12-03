@@ -1159,6 +1159,12 @@ const PROMO = {
     '🎰 طومبولة: لابادورة LG • تلفازة Samsung • قسيمة 1000 درهم',
     '🚚 التوصيل فطنجة بـ 10 دراهم',
   ],
+  // Prize videos: small looping preview in the hero + promo strip, full video with sound on tap
+  videos: [
+    { src: 'assets/videos/promo-prizes-1.mp4', preview: 'assets/videos/promo-prizes-1-preview.mp4', poster: 'assets/images/promo-prizes-1.jpg', label: 'الجوائز 🎁' },
+    { src: 'assets/videos/promo-prizes-2.mp4', preview: 'assets/videos/promo-prizes-2-preview.mp4', poster: 'assets/images/promo-prizes-2.jpg', label: 'الطومبولة 🎰' },
+  ],
+  prizesLine: 'ربح لابادورة LG، تلفازة Samsung 32 بوصة، ولا قسيمة شراء بـ 1000 درهم',
   // product id → promo price for each size, in the same order as its `sizes` (null = no promo on that size)
   prices: {
     'olive':      [38, 190],
@@ -1237,12 +1243,49 @@ function promoCountdownText() {
   return (d ? d + ' يام ' : '') + h + ' سوايع ' + m + ' دقايق';
 }
 
+function promoReelsHtml(kind) {
+  return `<div class="promo-reels promo-reels--${kind}">${PROMO.videos.map((v, i) => `
+    <button type="button" class="promo-reel" onclick="openPromoVideo(${i})" aria-label="${v.label}">
+      <span class="promo-reel-ring"><video data-src="${v.preview}" poster="${v.poster}" muted loop playsinline></video><i>▶</i></span>
+      <span class="promo-reel-label">${v.label}</span>
+    </button>`).join('')}</div>`;
+}
+
+// Full prize video with sound
+function openPromoVideo(i) {
+  const v = PROMO.videos[i];
+  if (!v) return;
+  const el = document.createElement('div');
+  el.className = 'promo-player';
+  el.innerHTML = `<div class="promo-player-box">
+      <button type="button" class="promo-player-x" aria-label="إغلاق">×</button>
+      <video src="${v.src}" poster="${v.poster}" controls autoplay playsinline></video>
+      <p class="promo-player-text">🎰 ${PROMO.prizesLine}<br><b>${PROMO.short}</b></p>
+      <a href="#products" class="promo-player-cta">🛒 اطلب دابا بثمن البرومو</a>
+    </div>`;
+  const close = () => { const vid = el.querySelector('video'); if (vid) vid.pause(); el.remove(); document.body.style.overflow = ''; };
+  el.addEventListener('click', e => { if (e.target === el || e.target.closest('.promo-player-x') || e.target.closest('.promo-player-cta')) close(); });
+  document.body.appendChild(el);
+  document.body.style.overflow = 'hidden';
+}
+
 const BALLOON_SVG = (c) => `<svg viewBox="0 0 40 64" aria-hidden="true"><ellipse cx="20" cy="22" rx="17" ry="21" fill="${c}"/><ellipse cx="13" cy="14" rx="4" ry="7" fill="#fff" opacity=".35"/><path d="M17 43h6l-3 4z" fill="${c}"/><path d="M20 47c-3 6 3 9 0 16" stroke="#9b8" stroke-width="1" fill="none"/></svg>`;
 
 // Homepage strip + store cards + one-time celebration
 (function decoratePromo() {
   if (PROMO_PHASE === 'off') return;
   document.documentElement.classList.add('promo-on');
+  const heroAnchor = document.querySelector('.hero-content .hero-badge-ticker');
+  if (heroAnchor && PROMO.videos.length) heroAnchor.insertAdjacentHTML('afterend', `
+    <div class="promo-hero">
+      ${promoReelsHtml('hero')}
+      <div class="promo-hero-text">
+        <b>🎉 ${PROMO.name}</b>
+        <span>${PROMO.short}</span>
+        <small>🎰 ${PROMO.prizesLine}</small>
+        <a href="#products">🛒 اطلب بثمن البرومو ←</a>
+      </div>
+    </div>`);
   const grid = document.getElementById('productsGrid');
   if (grid) grid.insertAdjacentHTML('beforebegin', `
     <div class="promo-strip">
@@ -1252,10 +1295,17 @@ const BALLOON_SVG = (c) => `<svg viewBox="0 0 40 64" aria-hidden="true"><ellipse
       <p class="promo-strip-date">${PROMO.short}</p>
       ${PROMO_PHASE === 'live' ? `<p class="promo-strip-note">🛒 ${PROMO.deliveryNote}</p>` : ''}
       ${promoChipsHtml()}
+      ${PROMO.videos.length ? promoReelsHtml('strip') : ''}
       <p class="promo-strip-count">⏳ باقي: <b id="promoCountdown">${promoCountdownText()}</b></p>
     </div>`);
   const chk = document.getElementById('chkForm');
   if (chk && PROMO_PHASE === 'live') chk.insertAdjacentHTML('beforebegin', `<p class="promo-chk-note">🎉 ${PROMO.deliveryNote}</p>`);
+  const startReels = () => document.querySelectorAll('.promo-reel video[data-src]').forEach(v => {
+    v.src = v.dataset.src; v.removeAttribute('data-src');
+    const p = v.play(); if (p && p.catch) p.catch(() => {});
+  });
+  if (document.readyState === 'complete') setTimeout(startReels, 300);
+  else window.addEventListener('load', () => setTimeout(startReels, 300));
   const cd = document.getElementById('promoCountdown');
   if (cd) setInterval(() => { cd.textContent = promoCountdownText(); }, 30000);
 
