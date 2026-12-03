@@ -1238,6 +1238,8 @@ const PROMO = {
   videos: [
     { src: 'assets/videos/promo-prizes-1.mp4', preview: 'assets/videos/promo-prizes-1-preview.mp4', poster: 'assets/images/promo-prizes-1.jpg', label: 'الجوائز 🎁' },
     { src: 'assets/videos/promo-prizes-2.mp4', preview: 'assets/videos/promo-prizes-2-preview.mp4', poster: 'assets/images/promo-prizes-2.jpg', label: 'الطومبولة 🎰' },
+    { src: 'assets/videos/promo-info-1.mp4', preview: 'assets/videos/promo-info-1-preview.mp4', poster: 'assets/images/promo-info-1.jpg', label: 'التخفيضات 🔥' },
+    { src: 'assets/videos/promo-info-2.mp4', preview: 'assets/videos/promo-info-2-preview.mp4', poster: 'assets/images/promo-info-2.jpg', label: 'ما تفوتوش 📣' },
   ],
   prizesLine: 'ربح لابادورة LG، تلفازة Samsung 32 بوصة، ولا قسيمة شراء بـ 1000 درهم',
   // product id → promo price for each size, in the same order as its `sizes` (null = no promo on that size)
