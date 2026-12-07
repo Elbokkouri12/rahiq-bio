@@ -468,7 +468,7 @@ const products = {
     nameAr: 'زيت الزيتون الحوزية والمنارة',
     nameFr: "Huile d'Olive Haouzia et Menara",
     category: 'زيوت طبيعية',
-    price: 250,
+    price: 215,
     image: 'assets/images/olive-5l-menara.jpg',
     gallery: [
       'assets/images/olive-5l-menara.jpg',
@@ -489,8 +489,10 @@ const products = {
     lot: '01-01OLB',
     badge: 'طبيعي 100%',
     sizes: [
-      { label: '1 لتر', price: 50, image: 'assets/images/olive-1.jpg' },
-      { label: '5 لتر', price: 250, image: 'assets/images/olive-5l-menara.jpg' }
+      { label: '1 لتر', price: 43, image: 'assets/images/olive-1.jpg' },
+      { label: '5 لتر', price: 215, image: 'assets/images/olive-5l-menara.jpg' },
+      { label: '20 لتر (4 بيدونات × 5 لتر) — 41.5 د/لتر', price: 830, image: 'assets/images/olive-5l-menara.jpg' },
+      { label: '50 لتر (10 بيدونات × 5 لتر) — 40 د/لتر', price: 2000, image: 'assets/images/olive-5l-menara.jpg' }
     ],
     videos: [
       'assets/videos/olive-1.mp4',
@@ -1244,7 +1246,6 @@ const PROMO = {
   prizesLine: 'ربح لابادورة LG، تلفازة Samsung 32 بوصة، ولا قسيمة شراء بـ 1000 درهم',
   // product id → promo price for each size, in the same order as its `sizes` (null = no promo on that size)
   prices: {
-    'olive':      [38, 190],
     'arbequina':  [30, 150],
     'argan':      [115],
     'royal-blanc': [170],
