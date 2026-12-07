@@ -513,7 +513,7 @@ const products = {
     nameAr: 'زيت الزيتون لاربيكوين',
     nameFr: "Huile d'Olive Arbequina",
     category: 'زيوت طبيعية',
-    price: 215,
+    price: 165,
     image: 'assets/images/arbequina-5l.jpg',
     gallery: [
       'assets/images/arbequina-5l.jpg',
@@ -533,8 +533,11 @@ const products = {
     warnings: 'لا توجد مواد مسببة للحساسية • تُحفظ بعيداً عن الأطفال',
     badge: 'جديد',
     sizes: [
-      { label: '1 لتر', price: 43 },
-      { label: '5 لتر', price: 215 },
+      { label: '1 لتر', price: 33, unit: '33 د/لتر' },
+      { label: '5 لتر', price: 165, unit: '33 د/لتر' },
+      // bulk: oldPrice = same litres at the normal 33 DH/L
+      { label: '20 لتر (4 بيدونات)', price: 630, oldPrice: 660, bulk: true, unit: '31.5 د/لتر' },
+      { label: '50 لتر (10 بيدونات)', price: 1500, oldPrice: 1650, bulk: true, unit: '30 د/لتر' },
     ]
   },
   'argan': {
@@ -1174,7 +1177,7 @@ const SEO_PAGES = {
   },
   'arbequina': {
     title: 'زيت الزيتون لاربيكوين المغربية 100% طبيعية – Huile d\'Olive Arbequina Maroc | رحيق بيو',
-    desc: 'زيت الزيتون لاربيكوين (Arbequina) من بني ملال، طبيعية 100% ومطحونة على الحجر، طعم خفيف بلا مرارة. 1 لتر بـ 43 درهم و5 لتر بـ 215 درهم. توصيل لجميع مدن المغرب والدفع عند الاستلام.',
+    desc: 'زيت الزيتون لاربيكوين (Arbequina) من بني ملال، طبيعية 100% ومطحونة على الحجر، طعم خفيف بلا مرارة. 1 لتر بـ 33 درهم و5 لتر بـ 165 درهم، وبالجملة حتى 30 درهم للتر. توصيل لجميع مدن المغرب والدفع عند الاستلام.',
     h1: 'زيت الزيتون لاربيكوين المغربية – Huile d\'Olive Arbequina',
   },
   'argan': {
@@ -1247,7 +1250,6 @@ const PROMO = {
   prizesLine: 'ربح لابادورة LG، تلفازة Samsung 32 بوصة، ولا قسيمة شراء بـ 1000 درهم',
   // product id → promo price for each size, in the same order as its `sizes` (null = no promo on that size)
   prices: {
-    'arbequina':  [30, 150],
     'argan':      [115],
     'royal-blanc': [170],
     'bundle-amlou': [200],
