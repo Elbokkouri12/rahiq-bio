@@ -489,10 +489,11 @@ const products = {
     lot: '01-01OLB',
     badge: 'طبيعي 100%',
     sizes: [
-      { label: '1 لتر', price: 43, image: 'assets/images/olive-1.jpg' },
-      { label: '5 لتر', price: 215, image: 'assets/images/olive-5l-menara.jpg' },
-      { label: '20 لتر (4 بيدونات × 5 لتر) — 41.5 د/لتر', price: 830, image: 'assets/images/olive-5l-menara.jpg' },
-      { label: '50 لتر (10 بيدونات × 5 لتر) — 40 د/لتر', price: 2000, image: 'assets/images/olive-5l-menara.jpg' }
+      { label: '1 لتر', price: 43, unit: '43 د/لتر', image: 'assets/images/olive-1.jpg' },
+      { label: '5 لتر', price: 215, unit: '43 د/لتر', image: 'assets/images/olive-5l-menara.jpg' },
+      // bulk: oldPrice = same litres at the normal 43 DH/L, unit = price per litre
+      { label: '20 لتر (4 بيدونات)', price: 830, oldPrice: 860, bulk: true, unit: '41.5 د/لتر', image: 'assets/images/olive-5l-menara.jpg' },
+      { label: '50 لتر (10 بيدونات)', price: 2000, oldPrice: 2150, bulk: true, unit: '40 د/لتر', image: 'assets/images/olive-5l-menara.jpg' }
     ],
     videos: [
       'assets/videos/olive-1.mp4',
@@ -1366,6 +1367,30 @@ function openPromoVideo(i) {
 
 const BALLOON_SVG = (c) => `<svg viewBox="0 0 40 64" aria-hidden="true"><ellipse cx="20" cy="22" rx="17" ry="21" fill="${c}"/><ellipse cx="13" cy="14" rx="4" ry="7" fill="#fff" opacity=".35"/><path d="M17 43h6l-3 4z" fill="${c}"/><path d="M20 47c-3 6 3 9 0 16" stroke="#9b8" stroke-width="1" fill="none"/></svg>`;
 
+// Bulk packs on store cards: struck-through normal price + "you save" line
+function decorateBulk() {
+  document.querySelectorAll('.product-card').forEach(card => {
+    const p = products[card.dataset.product];
+    if (!p || !p.sizes.some(s => s.bulk)) return;
+    card.classList.add('has-bulk');
+    const btns = card.querySelectorAll('.variant-btn');
+    btns.forEach((btn, i) => {
+      const sz = p.sizes[i];
+      if (sz && sz.bulk && sz.oldPrice) { btn.dataset.origPrice = sz.oldPrice; btn.dataset.save = bulkSaveText(sz); btn.classList.add('variant-bulk'); }
+    });
+    const active = card.querySelector('.variant-btn.active') || btns[0];
+    const wrap = card.querySelector('.product-price-wrap');
+    if (wrap && !wrap.querySelector('.price-orig')) wrap.insertAdjacentHTML('afterbegin',
+      `<span class="price-orig"${active && active.dataset.origPrice ? '' : ' hidden'}><span class="price-orig-val">${(active && active.dataset.origPrice) || ''}</span> <span class="price-orig-cur">درهم</span></span>`);
+    const variants = card.querySelector('.product-variants');
+    if (variants) variants.insertAdjacentHTML('afterend',
+      `<div class="bulk-save"${active && active.dataset.save ? '' : ' hidden'}>${(active && active.dataset.save) || ''}</div>
+       <div class="bulk-hint">💰 كلما شريتي كثر كينقص الثمن — حتى ${p.sizes.filter(s => s.bulk).slice(-1)[0].unit || ''}</div>`);
+  });
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', decorateBulk);
+else decorateBulk();
+
 // Homepage strip + store cards + one-time celebration
 (function decoratePromo() {
   if (PROMO_PHASE === 'off') return;
@@ -1478,6 +1503,14 @@ document.querySelectorAll('.mobile-link, .mobile-cta').forEach(link => {
 
 // ===== SELECTED SIZES STATE =====
 const selectedSizes = {};
+// Default size on the product page: the last normal size (bulk packs are opt-in)
+function defaultSizeIdx(p) {
+  for (let i = p.sizes.length - 1; i >= 0; i--) if (!p.sizes[i].bulk) return i;
+  return p.sizes.length - 1;
+}
+function bulkSaveText(sz) {
+  return sz && sz.bulk && sz.oldPrice ? `🔥 وفرتي ${(sz.oldPrice - sz.price).toLocaleString('ar-MA')} درهم${sz.unit ? ' — ' + sz.unit : ''}` : '';
+}
 
 function selectSize(productId, sizeIdx) {
   const p = products[productId];
@@ -1489,6 +1522,8 @@ function selectSize(productId, sizeIdx) {
   if (priceEl) priceEl.textContent = p.sizes[sizeIdx].price.toLocaleString('ar-MA');
   const oldEl = document.getElementById(`lp-old-${productId}`);
   if (oldEl) oldEl.textContent = p.sizes[sizeIdx].oldPrice ? p.sizes[sizeIdx].oldPrice + ' درهم' : '';
+  const saveEl = document.getElementById(`lp-save-${productId}`);
+  if (saveEl) { saveEl.textContent = bulkSaveText(p.sizes[sizeIdx]); saveEl.hidden = !saveEl.textContent; }
   const qty = parseInt(document.getElementById(`qty_${productId}`)?.value) || 1;
   updateTotal(p.sizes[sizeIdx].price, qty, productId);
   // Switch main image if size has a dedicated image
@@ -1504,13 +1539,13 @@ function selectSize(productId, sizeIdx) {
 
 function getCurrentPrice(productId) {
   const p = products[productId];
-  const idx = selectedSizes[productId] ?? (p.sizes.length - 1);
+  const idx = selectedSizes[productId] ?? defaultSizeIdx(p);
   return p.sizes[idx].price;
 }
 
 function getCurrentSizeLabel(productId) {
   const p = products[productId];
-  const idx = selectedSizes[productId] ?? (p.sizes.length - 1);
+  const idx = selectedSizes[productId] ?? defaultSizeIdx(p);
   return p.sizes[idx].label;
 }
 
@@ -1530,7 +1565,7 @@ function openProduct(productId) {
   const p = products[productId];
   if (!p) return;
 
-  selectedSizes[productId] = p.sizes.length - 1;
+  selectedSizes[productId] = defaultSizeIdx(p);
 
   const modal = document.getElementById('productModal');
   const modalInner = document.getElementById('modalInner');
@@ -1631,7 +1666,7 @@ document.addEventListener('keydown', e => {
 
 function buildProductLanding(p) {
   const cityOptions = moroccanCities.map(c => `<option value="${c}">${c}</option>`).join('');
-  const defaultIdx  = p.sizes.length - 1;
+  const defaultIdx  = defaultSizeIdx(p);
   const defaultPrice = p.sizes[defaultIdx].price;
   const images = p.gallery || [p.image];
 
@@ -1648,7 +1683,18 @@ function buildProductLanding(p) {
       data-pid="${p.id}" data-idx="${i}" onclick="selectSize('${p.id}',${i})">
       <span class="lp-v2-size-w">${s.label}</span>
       <span class="lp-v2-size-p">${s.oldPrice ? `<s class="lp-old">${s.oldPrice}</s> ` : ''}${s.price} درهم</span>
+      ${s.bulk && s.oldPrice ? `<span class="lp-v2-size-deal">وفر ${s.oldPrice - s.price} د</span>` : ''}
     </button>`).join('');
+  // "the more you buy, the less you pay" ladder (price per litre/kg)
+  const bulkSizes = p.sizes.filter(s => s.bulk);
+  const bulkLadder = bulkSizes.length ? `
+    <div class="bulk-ladder">
+      <b>💰 كلما شريتي كثر، كلما نقص عليك الثمن</b>
+      <div class="bulk-ladder-rows">
+        ${p.sizes.filter(s => !s.bulk).slice(-1).map(s => `<span>${s.label}: <b>${s.unit || (s.oldPrice || s.price) + ' د'}</b></span>`).join('')}
+        ${bulkSizes.map(s => `<span>${s.label}: <b>${s.unit || s.price + ' د'}</b> <em>وفر ${s.oldPrice - s.price} د</em></span>`).join('')}
+      </div>
+    </div>` : '';
 
   const benefitIcons = [
     `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
@@ -1716,6 +1762,7 @@ function buildProductLanding(p) {
         <div class="lp-v2-size-section">
           <p class="lp-v2-size-label">اختر الوزن / الحجم</p>
           <div class="lp-v2-sizes">${sizePicker}</div>
+          ${bulkLadder}
         </div>
 
         <!-- Price -->
@@ -1725,6 +1772,7 @@ function buildProductLanding(p) {
           <s class="lp-v2-oldprice" id="lp-old-${p.id}">${p.sizes[defaultIdx].oldPrice ? p.sizes[defaultIdx].oldPrice + ' درهم' : ''}</s>
           <span class="lp-v2-cod"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg> الدفع عند الاستلام</span>
         </div>
+        <div class="lp-v2-save" id="lp-save-${p.id}"${bulkSaveText(p.sizes[defaultIdx]) ? '' : ' hidden'}>${bulkSaveText(p.sizes[defaultIdx])}</div>
 
         ${promoBoxHtml(p)}
 
@@ -2751,6 +2799,8 @@ document.addEventListener('click', function(e) {
     origValEl.textContent = btn.dataset.origPrice || '';
     origValEl.parentElement.hidden = !btn.dataset.origPrice;
   }
+  const saveEl = card.querySelector('.bulk-save');
+  if (saveEl) { saveEl.textContent = btn.dataset.save || ''; saveEl.hidden = !btn.dataset.save; }
   const teaserEl = card.querySelector('.promo-teaser-val');
   if (teaserEl) {
     teaserEl.textContent = btn.dataset.promo || '';
